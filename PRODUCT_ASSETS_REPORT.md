@@ -19,9 +19,9 @@ The shared renderer and central data in src/storefront.js supply Home, Collectio
 
 ## Hero video
 
-The exact supplied gemini_generated_video_8dd6a5b5.mp4 is served at /videos/ulka-hero.mp4. It is 3,976,098 bytes, 1280 × 720, with a 10-second video track. Its metadata precedes the media payload. SHA-256: 50624be1ca1641104bae4069ac8bb17c67fa0bf623fba142478367f8c72aefb9.
+The exact supplied watermark-removed-gemini_generated_video_8dd6a5b5.mp4 is served at /videos/ulka-hero-clean.mp4. It is 3,177,597 bytes, 1280 × 720, with a 10-second video track. Its metadata precedes the media payload. SHA-256: 5e791693f4d27ed91844daf1de860e291fc535902af80dea563a5f65c404312e.
 
-No compression, conversion, trimming or artificial loop transition was applied. The existing full-cover responsive hero, poster, subtle overlay, muted autoplay/loop/inline attributes, pause control, visibility handling and playback-error/reduced-motion fallback remain. The introduction video and its reload rule are unchanged. The former hero file is retained but no longer referenced by the active Home player or offline asset map.
+No compression, conversion, trimming or artificial loop transition was applied. The existing full-cover responsive hero, poster, subtle overlay, muted autoplay/loop/inline attributes, pause control, visibility handling and playback-error/reduced-motion fallback remain. The introduction video and its reload rule are unchanged. The immediately preceding hero file has been removed from public/videos and the deployed build. The active player and offline asset map use only the replacement. An assertion verifies that the hero template changed only its video URL; navbar, products, global/hero styles, intro and media-controller source are unchanged.
 
 ## Changed files
 
@@ -30,7 +30,7 @@ No compression, conversion, trimming or artificial loop transition was applied. 
 - src/routing.css: scoped full-photo framing, original colours and expandable product text.
 - src/pages/home.html: new hero video source only; existing heading, navbar, CTA and spacing retained.
 - public/products/{oeno-water,candy-boo,classico,nude-vanilla}.jpg: exact supplied images.
-- public/videos/ulka-hero.mp4: exact supplied video.
+- public/videos/ulka-hero-clean.mp4: exact supplied video.
 - package-preview.cjs and generated index.html: asset packaging and current shared entry.
 - check-build.cjs, check-routes.cjs, check-storefront.cjs, check-hero-video.cjs and fixtures/: regression coverage and asset checksums.
 

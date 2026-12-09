@@ -24,9 +24,9 @@
     "sha256": "389f04a9eb00a7e7ba7567c974118104863fe074563a14852f70bd0ab08d8a9f"
   },
   {
-    "source": "gemini_generated_video_8dd6a5b5.mp4",
-    "path": "/videos/ulka-hero.mp4",
-    "bytes": 3976098,
-    "sha256": "50624be1ca1641104bae4069ac8bb17c67fa0bf623fba142478367f8c72aefb9"
+    "source": "watermark-removed-gemini_generated_video_8dd6a5b5.mp4",
+    "path": "/videos/ulka-hero-clean.mp4",
+    "bytes": 3177597,
+    "sha256": "5e791693f4d27ed91844daf1de860e291fc535902af80dea563a5f65c404312e"
   }
 ]

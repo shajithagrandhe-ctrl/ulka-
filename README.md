@@ -36,7 +36,7 @@ Serve `dist` as the web root. Directory entry files support `/`, `/about`, `/col
 - `src/storefront.js`: central product records, shared cards and cart interactions.
 - `components/ui/`: reusable React navigation and animation components.
 - `public/products/`: supplied product photographs at original quality.
-- `public/videos/ulka-hero.mp4`: supplied Home background video.
+- `public/videos/ulka-hero-clean.mp4`: supplied Home background video.
 - `public/videos/ulka-intro.mp4`: brand introduction, replayed on document reload with reduced-motion support.
 
 The catalogue contains six retained demo products and four supplied products. Prices/categories/collections for the supplied entries are demo values; label-confirmed volumes and concentrations are preserved. Cart/favorites are in memory and reset on a full reload. Authentication, database, payments, admin and dedicated product-detail services are not implemented in this checkout.
