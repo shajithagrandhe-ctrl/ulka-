@@ -1,0 +1,4 @@
+.ulka-brand-intro{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;overflow:hidden;background:#000000;z-index:1000000;pointer-events:none;contain:layout paint;will-change:opacity;opacity:1}
+.ulka-brand-intro video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;border:0;outline:0;pointer-events:none;will-change:transform}
+@media(max-width:650px){.ulka-brand-intro video{object-fit:contain;object-position:50% 50%}}
+@media(prefers-reduced-motion:reduce){.ulka-brand-intro{display:none!important}}

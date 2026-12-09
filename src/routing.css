@@ -1,0 +1,11 @@
+html,body{max-width:100%;overflow-x:clip}
+#main-content{min-width:0;min-height:55svh}
+#main-content .collection h1,.about-introduction h1,.not-found h1{font:400 clamp(34px,4vw,51px)/1.1 'Cormorant Garamond',Georgia,serif;margin:0 0 12px}
+.home-highlight{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:64px 9%;background:#262422;color:#f3eee7}
+.home-highlight .pill{margin:0;background:#f9f7f3;color:#242220}
+.about-introduction{text-align:center;padding:65px 7% 48px}.about-introduction p{line-height:1.9;color:var(--muted);margin-bottom:0}
+.not-found{text-align:center;padding:100px 6%}.empty-collection{grid-column:1/-1;line-height:1.8}
+.hero-nav .dock-item[data-nav-index="2"].is-active .dock-label{width:78px}
+@media(max-width:650px){.home-highlight{padding:45px 7%;align-items:start;flex-direction:column}.about-introduction{padding:45px 7% 35px}}
+@media(max-width:500px){.hero-nav .dock-item[data-nav-index="2"].is-active .dock-label{width:88px!important}.hero-nav .symbol-nav{max-width:calc(100vw - 24px)}}
+@media(prefers-reduced-motion:reduce){#main-content{animation:none!important}}

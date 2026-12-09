@@ -1,0 +1,264 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Discover ULKA. A perfume collection in black glass, soft florals and precious woods."><title>ULKA — Beyond Fashion</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Manrope:wght@400;500;600&display=swap"><link rel="stylesheet" href="/src/styles.css"><link rel="stylesheet" href="/src/navigation.css"><link rel="stylesheet" href="/src/hero-navigation.css"><link rel="stylesheet" href="/src/hero-video.css"><link rel="stylesheet" href="/src/brand-intro.css"><link rel="stylesheet" href="/src/routing.css"><script data-ulka-intro-bootstrap>
+// Browser-only entry decision; also replaces the old initial circle splash.
+(() => {
+  window.ulkaIntroOwnsEntry=true;
+  const navigation=window.performance?.getEntriesByType?.('navigation')?.[0]?.type;
+  let seen=Boolean(window.ulkaIntroSeen);
+  try{seen=seen||sessionStorage.getItem('ulka.brand-intro.seen.v1')==='1'}catch{}
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.ulkaIntroEligible=!reduced&&navigation!=='back_forward'&&(navigation==='reload'||(!seen&&(!location.hash||location.hash==='#')));
+})();
+
+</script></head><body><template id="ulka-intro-template"><div id="ulka-brand-intro" class="ulka-brand-intro" aria-hidden="true"><video src="/videos/ulka-intro.mp4" autoplay muted playsinline preload="auto" tabindex="-1" disablepictureinpicture disableremoteplayback></video></div></template><header class="hero-nav"><a class="nav-logo" href="/" aria-label="ULKA home">ULKA<span>.</span></a><div id="symbol-navigation"><nav id="primary-nav" class="symbol-nav" aria-label="Fragrance navigation"><a class="dock-item" data-nav-index="0" aria-label="Home" title="Home" href="/"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house lucide-home" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span class="dock-label" aria-hidden="true">Home</span></a><a class="dock-item" data-nav-index="1" aria-label="About" title="About" href="/about"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span class="dock-label" aria-hidden="true">About</span></a><a class="dock-item" data-nav-index="2" aria-label="Collections" title="Collections" href="/collections"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers lucide-layers-3" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><span class="dock-label" aria-hidden="true">Collections</span></a><a class="dock-item" data-nav-index="3" aria-label="Men" title="Men" href="/men"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><span class="dock-label" aria-hidden="true">Men</span></a><a class="dock-item" data-nav-index="4" aria-label="Women" title="Women" href="/women"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg><span class="dock-label" aria-hidden="true">Women</span></a></nav></div><div class="nav-actions"><button id="search" aria-label="Search fragrances"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></button><button id="account" aria-label="Your account"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></button><button id="bag" aria-label="Open shopping bag"><span class="bag-svg"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"></path><path d="M3.103 6.034h17.794"></path><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path></svg><span id="bag-count" aria-live="polite">0</span></span></button><button id="menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="utility-menu"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div><div id="collection-popover" class="nav-popover" aria-label="Collections" hidden><a href="/collections" data-filter="All"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grid-2x2 lucide-grid-2-x-2" aria-hidden="true"><path d="M12 3v18"></path><path d="M3 12h18"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg>All fragrances</a><a href="/collections?collection=Celestial" data-filter="Celestial"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path></svg>Celestial collection</a><a href="/collections?collection=Oud" data-filter="Oud"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers lucide-layers-3" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>Oud collection</a></div><div id="utility-menu" class="nav-popover" aria-label="Navigation menu" hidden><a href="/" ><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house lucide-home" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Home</a><a href="/collections" data-filter="All"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grid-2x2 lucide-grid-2-x-2" aria-hidden="true"><path d="M12 3v18"></path><path d="M3 12h18"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg>Shop all</a><a href="/men" data-filter="Men"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>Men</a><a href="/women" data-filter="Women"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>Women</a><a href="/collections?category=Unisex" data-filter="Unisex"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkle" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path></svg>Unisex</a><a href="/about" ><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>About</a></div></header><main id="main-content" tabindex="-1"></main><footer><a href="/" class="wordmark">ULKA<small>BEYOND FASHION</small></a><p>Men · Women · Unisex<br>ULKA homepage concept · Demo content</p><a href="/about">Our story</a></footer><dialog id="bag-dialog"><div class="dialog-top"><h2>Your bag</h2><button class="close" data-close aria-label="Close shopping bag">×</button></div><div id="bag-items"></div><div class="total"><span>Subtotal</span><span id="subtotal">₹0</span></div><p class="dialog-note">This is a visual preview. Checkout, customer login and Razorpay test payments will be connected in the next implementation stage.</p><button class="pill dark" data-close>Continue exploring</button></dialog>
+<dialog id="account-dialog"><div class="dialog-top"><h2>Your ULKA account</h2><button class="close" data-close aria-label="Close account preview">×</button></div><p class="dialog-note">Customer login and order history will be available in the complete store. For now, explore the collections and try adding a fragrance to your bag.</p><button class="pill dark" data-close>Explore fragrances</button></dialog><dialog id="search-dialog"><div class="dialog-top"><h2>Find your fragrance</h2><button class="close" data-close aria-label="Close search">&times;</button></div><label for="fragrance-search">Search by name, collection or note</label><input type="search" id="fragrance-search" placeholder="Try oud, magnolia or Celestial" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog><div id="toast" role="status" aria-live="polite"></div>
+<template id="page-home"><div class="hero"><img class="hero-photo" src="/hero.png" alt="Smoked black ULKA perfume bottle surrounded by silver silk and white magnolia"><video id="hero-video" class="hero-video" src="/watermark-removed-gemini_generated_video_43667efd.mp4" poster="/hero.png" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video><div class="hero-video-scrim" aria-hidden="true"></div><div class="hero-content"><div class="hero-brand" aria-hidden="true">ULKA</div><p class="tagline">BEYOND FASHION</p><h1>Discover timeless elegance.<br>In every drop.</h1><p class="copy">An intimate expression of who you are.<br>Find the fragrance that feels like you.</p><a href="/collections" class="pill">Explore the collection</a></div><div class="hero-bottom"><button class="motion" id="motion" aria-label="Pause ambient motion" aria-pressed="false">Ⅱ</button><a href="/collections">Discover your scent ↓</a></div></div>
+<div class="note">Design preview · Demo fragrances and prices · No payments are processed</div><section class="collection" id="collection"><div class="collection-top"><div><h2 id="collection-title">Featured fragrances</h2><p>From soft florals to the warmth of oud.</p></div></div><div class="products" id="products"></div></section><section class="home-highlight"><h2>More than a fragrance.<br>A feeling.</h2><a href="/about" class="pill dark">Our story</a></section></template><template id="page-about"><section class="about-introduction"><h1>Beyond Fashion</h1><p>An intimate expression of who you are.<br>Find the fragrance that feels like you.</p></section><section class="story" id="story"><img class="story-photo" src="/hero.png" alt="A close look at the ULKA bottle and magnolia" loading="lazy"><div class="story-copy"><h2>More than a fragrance.<br>A feeling.</h2><p>The quiet confidence of woods. The softness of a petal. The warmth that lingers. Explore a fragrance wardrobe for every side of you.</p><p class="signature">Indulge in elegance.</p><a href="/collections" class="pill">Find your fragrance</a></div></section></template><template id="page-collections"><section id="discover"><div class="section-head"><h2>Explore our collections</h2><p>A different mood. The same unmistakable presence.</p></div><div class="categories"><a class="category" href="/men" data-filter="Men"><img src="/hero.png" alt="Black glass fragrance for the men's collection" loading="lazy"><span><strong>Men</strong><small>Explore the collection</small></span></a><a class="category" href="/women" data-filter="Women"><img src="/hero.png" alt="Magnolia and glass for the women's collection" loading="lazy"><span><strong>Women</strong><small>Explore the collection</small></span></a><a class="category" href="/collections?category=Unisex" data-filter="Unisex"><img src="/hero.png" alt="Dark glass fragrance for the unisex collection" loading="lazy"><span><strong>Unisex</strong><small>Explore the collection</small></span></a></div></section><section class="collection" id="collection"><div class="collection-top"><div><h1 id="collection-title">The fragrance collection</h1><p>From soft florals to the warmth of oud.</p></div><div class="filters" aria-label="Filter fragrances"><button data-filter="All" aria-pressed="true">All</button><button data-filter="Men" aria-pressed="false">Men</button><button data-filter="Women" aria-pressed="false">Women</button><button data-filter="Unisex" aria-pressed="false">Unisex</button><button data-filter="Celestial" aria-pressed="false">Celestial</button><button data-filter="Oud" aria-pressed="false">Oud</button></div></div><div class="products" id="products"></div></section></template><template id="page-men"><section class="collection" id="collection"><div class="collection-top"><div><h1 id="collection-title">The fragrance collection</h1><p>From soft florals to the warmth of oud.</p></div><div class="filters" aria-label="Filter fragrances"><button data-filter="All" aria-pressed="true">All</button><button data-filter="Men" aria-pressed="false">Men</button><button data-filter="Women" aria-pressed="false">Women</button><button data-filter="Unisex" aria-pressed="false">Unisex</button><button data-filter="Celestial" aria-pressed="false">Celestial</button><button data-filter="Oud" aria-pressed="false">Oud</button></div></div><div class="products" id="products"></div></section></template><template id="page-women"><section class="collection" id="collection"><div class="collection-top"><div><h1 id="collection-title">The fragrance collection</h1><p>From soft florals to the warmth of oud.</p></div><div class="filters" aria-label="Filter fragrances"><button data-filter="All" aria-pressed="true">All</button><button data-filter="Men" aria-pressed="false">Men</button><button data-filter="Women" aria-pressed="false">Women</button><button data-filter="Unisex" aria-pressed="false">Unisex</button><button data-filter="Celestial" aria-pressed="false">Celestial</button><button data-filter="Oud" aria-pressed="false">Oud</button></div></div><div class="products" id="products"></div></section></template><script data-ulka-storefront>
+
+const perfumes=[{id:1,name:'Noir Essence',category:'Men',collection:'Oud',price:1499,notes:'Bergamot, smoky oud, amber',description:'Dark woods softened by warm amber.'},{id:2,name:'Velvet Bloom',category:'Women',collection:'Celestial',price:1799,notes:'Magnolia, jasmine, white musk',description:'A soft floral with a luminous finish.'},{id:3,name:'Celestial Veil',category:'Unisex',collection:'Celestial',price:1599,notes:'Iris, silver woods, musk',description:'Airy iris and a quiet woody warmth.'},{id:4,name:'Midnight Oud',category:'Men',collection:'Oud',price:1999,notes:'Oud, black pepper, sandalwood',description:'A rich, spiced expression of oud.'},{id:5,name:'Luna Petal',category:'Women',collection:'Celestial',price:1399,notes:'Pear, peony, soft musk',description:'Fresh petals with a delicate trail.'},{id:6,name:'Oud Reverie',category:'Unisex',collection:'Oud',price:1899,notes:'Saffron, oud, cedarwood',description:'Golden spice meets deep cedarwood.'}];
+const money=n=>'₹'+n.toLocaleString('en-IN');let cart=[],current='All',toastTimer;const liked=new Set();const $=s=>document.querySelector(s);
+function productCard(p){return `<article class="product"><div class="product-photo"><img src="${window.ulkaAssets?.['/hero.png']||'/hero.png'}" alt="ULKA ${p.name} demo bottle" loading="lazy"><button class="heart" data-like="${p.id}" aria-label="Save ${p.name}" aria-pressed="${liked.has(p.id)}">${liked.has(p.id)?'♥':'♡'}</button></div><div class="product-info"><div class="product-title"><h3>${p.name}</h3><span class="price">${money(p.price)}</span></div><p>${p.notes}<br>${p.description}</p><div class="product-bottom"><select aria-label="${p.name} size" data-size="${p.id}"><option value="50">50 ml</option><option value="100">100 ml · ${money(Math.min(2000,p.price+200))}</option></select><button class="add" data-add="${p.id}">Add to bag</button></div></div></article>`}
+function render(filter='All'){
+ const target=$('#products');if(!target)return;current=filter;
+ const config=window.ulkaPageConfig||{};
+ let items=perfumes.filter(p=>!config.category||p.category===config.category).filter(p=>filter==='All'||p.category===filter||p.collection===filter);
+ if(config.featured)items=items.slice(0,3);
+ const title=$('#collection-title');if(title)title.textContent=config.featured?'Featured fragrances':config.category?config.category+(config.category==='Unisex'?' collection':'’s collection'):filter==='All'?'The fragrance collection':filter+' collection';
+ const selected=filter==='All'&&config.category&&!config.fixedCategory?config.category:filter;
+ document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===selected)));
+ target.innerHTML=items.length?items.map(productCard).join(''):'<p class="empty-collection">No fragrances match this filter. Choose All to explore this collection.</p>';
+}
+function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2400)}
+function updateBag(){const count=cart.reduce((s,p)=>s+p.qty,0);$('#bag-count').textContent=count;$('#bag').setAttribute('aria-label',`Open shopping bag, ${count} items`);$('#bag-items').innerHTML=cart.length?cart.map((i,n)=>`<div class="bag-row"><div><strong>${i.name}</strong><small>${i.size} ml · ${money(i.price)}</small></div><div class="qty"><button data-qty="${n}" data-delta="-1" aria-label="Remove one ${i.name}">−</button><span>${i.qty}</span><button data-qty="${n}" data-delta="1" aria-label="Add one ${i.name}">+</button></div></div>`).join(''):'<p class="dialog-note">Your bag is waiting for your first fragrance.</p>';$('#subtotal').textContent=money(cart.reduce((s,p)=>s+p.price*p.qty,0))}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){const p=perfumes.find(p=>p.id===+a.dataset.add),size=document.querySelector(`[data-size="${p.id}"]`).value,existing=cart.find(i=>i.id===p.id&&i.size===size);if(existing)existing.qty++;else cart.push({...p,size,qty:1,price:size==='100'?Math.min(2000,p.price+200):p.price});updateBag();toast(p.name+' added to your bag')}const l=e.target.closest('[data-like]');if(l){const id=+l.dataset.like;liked.has(id)?liked.delete(id):liked.add(id);l.textContent=liked.has(id)?'♥':'♡';l.setAttribute('aria-pressed',liked.has(id))}const q=e.target.closest('[data-qty]');if(q){cart[+q.dataset.qty].qty+=+q.dataset.delta;cart=cart.filter(i=>i.qty>0);updateBag()}if(e.target.closest('[data-close]'))e.target.closest('dialog').close()});
+$('#bag').onclick=()=>{updateBag();$('#bag-dialog').showModal()};$('#account').onclick=()=>$('#account-dialog').showModal();$('#menu').onclick=()=>{const open=$('nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',open)};document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));updateBag();
+
+</script><script data-ulka-hero-video>
+// The Home route owns one player and disposes its listeners when it unmounts.
+(() => {
+  function mountHeroVideo(){
+    window.ulkaDisposeHeroVideo?.();
+    const hero=document.querySelector('.hero'),video=hero?.querySelector('.hero-video'),button=document.getElementById('motion');
+    if(!hero||!video||!button)return;
+    const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    let userPaused=motion.matches||Boolean(window.ulkaHeroUserPaused),failed=false,blocked=false,disposed=false,playAttempt=0,framePending=false,frameId=null;
+    const removeListeners=[],previousClick=button.onclick;
+    const listen=(target,event,fn)=>{target.addEventListener(event,fn);removeListeners.push(()=>target.removeEventListener(event,fn))};
+    video.muted=true;video.defaultMuted=true;video.volume=0;
+    const available=()=>!userPaused&&!failed&&!hero.hidden&&!document.hidden&&document.documentElement.dataset.ulkaIntroActive!=='true';
+    function updateButton(){if(disposed)return;const paused=video.paused||failed;button.textContent=paused?'\u25b7':'\u2161';button.disabled=failed;button.setAttribute('aria-label',failed?'Background video unavailable':paused?'Play background video':'Pause background video');button.setAttribute('aria-pressed',String(paused));document.body.classList.toggle('paused',paused)}
+    function fallback(status){if(disposed)return;blocked=status==='blocked';video.dataset.ready='false';hero.dataset.videoStatus=status;updateButton()}
+    function showFrame(){
+      if(framePending||failed||blocked||disposed)return;
+      const show=()=>{framePending=false;frameId=null;if(!disposed&&!failed&&!blocked&&video.readyState>=2){video.dataset.ready='true';hero.dataset.videoStatus=video.paused?'paused':'playing'}};
+      if(video.requestVideoFrameCallback){framePending=true;frameId=video.requestVideoFrameCallback(show)}else show();
+    }
+    async function syncPlayback(){
+      const attempt=++playAttempt;if(disposed)return;
+      if(!available()){video.pause();updateButton();return}
+      blocked=false;
+      try{await video.play();if(!disposed&&attempt===playAttempt){showFrame();updateButton()}}
+      catch(error){if(disposed||attempt!==playAttempt||error?.name==='AbortError')return;fallback('blocked')}
+    }
+    listen(video,'loadeddata',showFrame);listen(video,'playing',()=>{showFrame();updateButton()});listen(video,'pause',updateButton);
+    listen(video,'error',()=>{failed=true;playAttempt++;video.pause();fallback('error')});
+    button.onclick=()=>{userPaused=!video.paused;window.ulkaHeroUserPaused=userPaused;if(userPaused){playAttempt++;video.pause();updateButton()}else{failed=Boolean(video.error);void syncPlayback()}};
+    listen(document,'visibilitychange',syncPlayback);listen(window,'ulka:intro-state',syncPlayback);
+    const observer=new MutationObserver(syncPlayback);observer.observe(hero,{attributes:true,attributeFilter:['hidden']});
+    listen(motion,'change',event=>{userPaused=event.matches;window.ulkaHeroUserPaused=userPaused;void syncPlayback()});
+    function dispose(){if(disposed)return;disposed=true;playAttempt++;removeListeners.forEach(remove=>remove());observer.disconnect();if(frameId!==null)video.cancelVideoFrameCallback?.(frameId);button.onclick=previousClick;video.pause();if(window.ulkaDisposeHeroVideo===dispose)window.ulkaDisposeHeroVideo=undefined}
+    window.ulkaDisposeHeroVideo=dispose;
+    if(video.error){failed=true;fallback('error')}else{hero.dataset.videoStatus='loading';void syncPlayback()}
+    return dispose;
+  }
+  window.mountHeroVideo=mountHeroVideo;
+  mountHeroVideo();
+})();
+
+</script><script data-ulka-router>
+window.ulkaRoutes=[{"path":"/","label":"Home","icon":"home","page":"home","title":"ULKA — Beyond Fashion","category":null},{"path":"/about","label":"About","icon":"about","page":"about","title":"Our story — ULKA","category":null},{"path":"/collections","label":"Collections","icon":"collections","page":"collections","title":"The fragrance collection — ULKA","category":null},{"path":"/men","label":"Men","icon":"men","page":"men","title":"Men’s collection — ULKA","category":"Men"},{"path":"/women","label":"Women","icon":"women","page":"women","title":"Women’s collection — ULKA","category":"Women"}];
+// History routing mounts one page fragment; shared store/dialogs stay alive.
+(() => {
+  window.ulkaRouter?.dispose();
+  const routes=window.ulkaRoutes;
+  const main=document.getElementById('main-content');
+  const standalone=Boolean(window.ulkaStandalone);
+  const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clean=path=>path.replace(/\/+$/,'')||'/';
+  const gender=new Set(perfumes.map(p=>p.category));
+  const collections=new Set(perfumes.map(p=>p.collection));
+  const listeners=[];let currentKey=null,currentRoute=null,animation;
+  const previousRestoration=history.scrollRestoration;
+  history.scrollRestoration='manual';
+  function listen(target,name,fn,options){target.addEventListener(name,fn,options);listeners.push(()=>target.removeEventListener(name,fn,options))}
+  function readURL(){return standalone?new URL(location.hash.startsWith('#/')?location.hash.slice(1):'/', 'https://ulka.preview'):new URL(location.href)}
+  function href(path){return standalone?'#'+path:path}
+  function resolve(url){
+    const route=routes.find(r=>r.path===clean(url.pathname));
+    if(!route)return {path:clean(url.pathname),page:'not-found',label:'Page not found',title:'Page not found — ULKA',category:null,filter:'All'};
+    const category=route.category||(route.page==='collections'&&gender.has(url.searchParams.get('category'))?url.searchParams.get('category'):null);
+    const filter=collections.has(url.searchParams.get('collection'))?url.searchParams.get('collection'):'All';
+    return {...route,category,filter};
+  }
+  function closeMenus(){
+    document.getElementById('utility-menu').hidden=true;
+    document.getElementById('collection-popover').hidden=true;
+    document.getElementById('menu').setAttribute('aria-expanded','false');
+  }
+  function prepareAssets(fragment){
+    fragment.querySelectorAll('img[src],video[src],[poster]').forEach(element=>{
+      for(const attr of ['src','poster']){const key=element.getAttribute(attr);if(key&&window.ulkaAssets?.[key])element.setAttribute(attr,window.ulkaAssets[key])}
+    });
+    if(standalone)fragment.querySelectorAll('a[href^="/"]').forEach(a=>a.setAttribute('href',href(a.getAttribute('href'))));
+  }
+  function commit(url){
+    const key=clean(url.pathname)+url.search;
+    if(key===currentKey){window.scrollTo({top:0,behavior:'instant'});return}
+    const first=currentKey===null;currentKey=key;currentRoute=resolve(url);
+    window.ulkaDisposeHeroVideo?.();animation?.cancel();
+    document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());closeMenus();
+    const template=document.getElementById('page-'+currentRoute.page);
+    const fragment=template?template.content.cloneNode(true):document.createRange().createContextualFragment('<section class="not-found"><h1>Page not found</h1><a class="pill dark" href="/">Return home</a></section>');
+    prepareAssets(fragment);main.replaceChildren(fragment);
+    main.dataset.page=currentRoute.page;main.setAttribute('aria-label',currentRoute.label);
+    document.body.dataset.screen=currentRoute.page==='home'?'home':currentRoute.page==='about'?'about':'shop';
+    document.body.dataset.route=currentRoute.path;
+    window.ulkaPageConfig={category:currentRoute.category,fixedCategory:currentRoute.page==='men'||currentRoute.page==='women',featured:currentRoute.page==='home'};
+    const filters=main.querySelector('.filters');
+    if(filters&&window.ulkaPageConfig.fixedCategory){
+      const allowed=['All',...new Set(perfumes.filter(p=>p.category===currentRoute.category).map(p=>p.collection))];
+      filters.replaceChildren(...allowed.map(value=>{const button=document.createElement('button');button.dataset.filter=value;button.textContent=value;return button}));
+    }
+    render(currentRoute.page==='home'?'All':currentRoute.filter);
+    document.querySelectorAll('[data-nav-index]').forEach(a=>{
+      const active=routes[Number(a.dataset.navIndex)]?.path===currentRoute.path;
+      a.classList.toggle('is-active',active);active?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+    });
+    document.title=currentRoute.title;
+    window.scrollTo({top:0,behavior:'instant'});
+    if(!first)main.focus({preventScroll:true});
+    if(!first&&!reduced()&&main.animate)animation=main.animate([{opacity:.6,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});
+    window.mountHeroVideo?.();
+    window.dispatchEvent(new CustomEvent('ulka:route',{detail:currentRoute}));
+    window.dispatchEvent(new CustomEvent('ulka:screen',{detail:{name:document.body.dataset.screen,filter:currentRoute.filter}}));
+  }
+  function navigate(path,{replace=false}={}){
+    const base=standalone?readURL():location.href;
+    const url=new URL(path,base);
+    if(!standalone&&url.origin!==location.origin)return;
+    const target=clean(url.pathname)+url.search;
+    if(currentKey!==target)history[replace?'replaceState':'pushState']({...(history.state&&typeof history.state==='object'?history.state:{}),ulkaRoute:target},'',href(target));
+    commit(url);
+  }
+  function filterTo(value){
+    if(value==='Men'||value==='Women'){navigate('/'+value.toLowerCase());return}
+    const path=currentRoute.page==='men'||currentRoute.page==='women'?currentRoute.path:'/collections';
+    const query=new URLSearchParams();
+    if(value==='Unisex')query.set('category','Unisex');
+    else if(value!=='All'&&collections.has(value)){
+      if(path==='/collections'&&currentRoute.category)query.set('category',currentRoute.category);
+      query.set('collection',value);
+    }
+    navigate(path+(query.size?'?'+query.toString():''));
+  }
+  listen(document,'click',event=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const a=event.target.closest('a[href]');
+    if(a&&!a.hasAttribute('download')&&(!a.target||a.target==='_self')){
+      const raw=a.getAttribute('href');
+      if(raw.startsWith('#')&&!raw.startsWith('#/'))return;
+      const url=new URL(standalone&&raw.startsWith('#/')?raw.slice(1):raw,standalone?readURL():location.href);
+      if(url.origin!==(standalone?'https://ulka.preview':location.origin))return;
+      event.preventDefault();event.stopImmediatePropagation();navigate(url.pathname+url.search);return;
+    }
+    const filter=event.target.closest('button[data-filter]');
+    if(filter){event.preventDefault();event.stopImmediatePropagation();filterTo(filter.dataset.filter)}
+  },true);
+  listen(window,'popstate',()=>commit(readURL()));
+  if(standalone)listen(window,'hashchange',()=>commit(readURL()));
+  const input=document.getElementById('fragrance-search'),results=document.getElementById('search-results');
+  function search(){
+    const term=input.value.trim().toLowerCase();
+    const matches=perfumes.filter(p=>[p.name,p.notes,p.category,p.collection].join(' ').toLowerCase().includes(term));
+    results.innerHTML=matches.length?matches.map(p=>`<a href="${href(p.category==='Unisex'?'/collections?category=Unisex':'/'+p.category.toLowerCase())}"><span>${p.name}<small>${p.notes}</small></span><span>${money(p.price)}</span></a>`).join(''):'<p>No matching fragrances. Try a note such as oud or magnolia.</p>';
+  }
+  listen(input,'input',search);
+  document.getElementById('search').onclick=()=>{search();document.getElementById('search-dialog').showModal();input.focus()};
+  document.getElementById('menu').onclick=()=>{const menu=document.getElementById('utility-menu');const open=menu.hidden;closeMenus();menu.hidden=!open;document.getElementById('menu').setAttribute('aria-expanded',String(open))};
+  listen(document,'click',event=>{if(!event.target.closest('.hero-nav'))closeMenus()});
+  listen(window,'keydown',event=>{if(event.key==='Escape')closeMenus()});
+  window.ulkaRouter={navigate,href,current:()=>currentRoute,dispose(){listeners.forEach(remove=>remove());window.ulkaDisposeHeroVideo?.();animation?.cancel();history.scrollRestoration=previousRestoration}};
+  // Keep the former public helper's destinations working for existing integrations.
+  window.ulkaGoTo=(name,filter='All')=>navigate(name==='home'?'/':name==='about'?'/about':filter==='Men'?'/men':filter==='Women'?'/women':filter==='Unisex'?'/collections?category=Unisex':filter==='All'?'/collections':'/collections?collection='+encodeURIComponent(filter));
+  if(standalone)document.querySelectorAll('header a[href^="/"],footer a[href^="/"]').forEach(a=>a.setAttribute('href',href(a.getAttribute('href'))));
+  commit(readURL());
+})();
+
+</script><script data-ulka-brand-intro>
+// A fixed, decorative layer over the unchanged document: no pin, spacer or scroll lock.
+(() => {
+  window.ulkaDisposeIntro?.();
+  if(!window.ulkaIntroEligible)return;
+  const template=document.getElementById('ulka-intro-template');
+  if(!template)return;
+  const overlay=template.content.firstElementChild.cloneNode(true);
+  const video=overlay.querySelector('video');
+  if(window.ulkaAssets?.['/videos/ulka-intro.mp4'])video.src=window.ulkaAssets['/videos/ulka-intro.mp4'];
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(motion.matches||window.scrollY>8)return;
+  let disposed=false,exiting=false,progress=0,frame=0,scrollFrame=0,ready=false;
+  const timers=new Set(),removeListeners=[];
+  const later=(fn,delay)=>{const id=setTimeout(()=>{timers.delete(id);fn()},delay);timers.add(id);return id};
+  const listen=(target,name,handler,options)=>{target.addEventListener(name,handler,options);removeListeners.push(()=>target.removeEventListener(name,handler,options))};
+  const announce=()=>window.dispatchEvent(new CustomEvent('ulka:intro-state'));
+  function dispose(){
+    if(disposed)return;disposed=true;
+    cancelAnimationFrame(frame);cancelAnimationFrame(scrollFrame);timers.forEach(clearTimeout);timers.clear();removeListeners.forEach(remove=>remove());
+    video.pause();video.removeAttribute('src');video.load();overlay.remove();
+    delete document.documentElement.dataset.ulkaIntroActive;
+    if(window.ulkaDisposeIntro===dispose)window.ulkaDisposeIntro=undefined;
+    announce();
+  }
+  function paint(value){
+    progress=Math.max(0,Math.min(1,value));overlay.style.opacity=String(1-progress);video.style.transform=`scale(${1+progress*.035})`;
+  }
+  function exit(immediate=false){
+    if(disposed)return;if(immediate){dispose();return}if(exiting)return;exiting=true;
+    cancelAnimationFrame(scrollFrame);
+    const from=progress,start=performance.now();
+    const tick=now=>{if(disposed)return;const t=Math.min(1,(now-start)/340);paint(from+(1-from)*(1-Math.pow(1-t,3)));if(t<1)frame=requestAnimationFrame(tick);else dispose()};
+    frame=requestAnimationFrame(tick);
+    // Fail open even if requestAnimationFrame is throttled.
+    later(dispose,430);
+  }
+  function scroll(){
+    if(exiting||disposed||scrollFrame)return;
+    scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;const distance=Math.max(180,Math.min(window.innerHeight*.45,360));paint(window.scrollY/distance);if(progress>=1)dispose()});
+  }
+  window.ulkaIntroSeen=true;
+  try{sessionStorage.setItem('ulka.brand-intro.seen.v1','1')}catch{}
+  window.ulkaIntroEligible=false;
+  window.ulkaDisposeIntro=dispose;
+  document.documentElement.dataset.ulkaIntroActive='true';
+  video.muted=true;video.defaultMuted=true;video.volume=0;
+  document.body.append(overlay);
+  announce();
+  listen(window,'scroll',scroll,{passive:true});
+  listen(window,'resize',scroll,{passive:true});
+  listen(video,'playing',()=>{ready=true});
+  listen(video,'ended',()=>exit());
+  listen(video,'error',()=>exit(true));
+  listen(window,'ulka:screen',()=>exit(true));
+  listen(window,'popstate',()=>exit(true));
+  listen(window,'hashchange',()=>exit(true));
+  listen(window,'pagehide',dispose);
+  listen(window,'pageshow',event=>{if(event.persisted)dispose()});
+  listen(document,'visibilitychange',()=>{if(document.hidden)dispose()});
+  listen(motion,'change',event=>{if(event.matches)dispose()});
+  listen(document,'pointerdown',event=>{if(event.target.closest?.('a,button,input,select,textarea,[role="button"]'))exit(true)},{passive:true,capture:true});
+  listen(document,'keydown',event=>{if(event.key==='Tab'||event.key==='Escape')exit(true);else if(['ArrowDown','PageDown','End',' '].includes(event.key))exit()});
+  later(()=>{if(!ready)exit(true)},1200);
+  later(()=>exit(),4700);
+  try{const playing=video.play();playing?.catch?.(()=>exit(true))}catch{exit(true)}
+})();
+
+</script><script type="module" src="/src/main.tsx"></script></body></html>

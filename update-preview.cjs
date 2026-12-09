@@ -1,0 +1,21 @@
+const fs=require('node:fs');
+let html=fs.readFileSync('dist/index.html','utf8');
+const icon=(body)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+const search=icon('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>');
+const account=icon('<circle cx="12" cy="7" r="3.4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/>');
+const bag=icon('<path d="M6 7h12l2 14H4L6 7Z"/><path d="M9 9V5a3 3 0 0 1 6 0v4"/>');
+const menu=icon('<path d="M4 8h16M4 15h10"/>');
+const header=`<header class="reference-nav"><div class="nav-top"><a class="nav-logo" href="#" aria-label="ULKA home">ULKA<span>.</span></a><div class="nav-actions"><button id="search" aria-label="Search fragrances">${search}</button><button id="account" aria-label="Your account">${account}</button><button id="bag" aria-label="Open shopping bag"><span class="bag-svg">${bag}<span id="bag-count" aria-live="polite">0</span></span></button><button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">${menu}</button></div></div><nav id="primary-nav" aria-label="Main navigation"><a href="#" data-screen="home" aria-current="page">Home</a><a href="#collection" data-filter="All">Shop all</a><a href="#collection" data-filter="Men">Men</a><a href="#collection" data-filter="Women">Women</a><a href="#collection" data-filter="Unisex">Unisex</a><details><summary>Collections</summary><div class="drop"><a href="#collection" data-filter="All">All collections</a><a href="#collection" data-filter="Celestial">Celestial</a><a href="#collection" data-filter="Oud">Oud</a></div></details><a href="#story">About</a></nav></header>`;
+html=html.replace(/<header>[\s\S]*?<\/header>/,header);
+const css=fs.readFileSync('src/navigation.css','utf8');
+html=html.replace('</style>',css+'\n</style>');
+html=html.replace('<main><div class="hero">','<main id="main-content" tabindex="-1"><div class="hero">');
+html=html.replace('<div id="toast"','<dialog id="search-dialog"><div class="dialog-top"><h2>Find your fragrance</h2><button class="close" data-close aria-label="Close search">&times;</button></div><label for="fragrance-search">Search by name, collection or note</label><input type="search" id="fragrance-search" placeholder="Try oud, magnolia or Celestial" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog><div id="toast"');
+html=html.replace('</body>', '<script>\n'+fs.readFileSync('src/transitions.js','utf8')+'\n</script></body>');
+fs.writeFileSync('dist/index.html',html);
+// Vite keeps the shopping preview intact and mounts the React loader alongside it.
+let source=html.replaceAll('hero.jpg','hero.png');
+source=source.replace(/<style>[\s\S]*?<\/style>/,'');
+source=source.replace('</head>','<link rel="stylesheet" href="/src/styles.css"><link rel="stylesheet" href="/src/navigation.css"></head>');
+source=source.replace('</body>','<div id="transition-root"></div><script type="module" src="/src/main.tsx"></script></body>');
+fs.writeFileSync('index.html',source);

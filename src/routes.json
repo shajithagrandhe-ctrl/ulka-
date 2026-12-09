@@ -1,0 +1,7 @@
+[
+  {"path":"/","label":"Home","icon":"home","page":"home","title":"ULKA — Beyond Fashion","category":null},
+  {"path":"/about","label":"About","icon":"about","page":"about","title":"Our story — ULKA","category":null},
+  {"path":"/collections","label":"Collections","icon":"collections","page":"collections","title":"The fragrance collection — ULKA","category":null},
+  {"path":"/men","label":"Men","icon":"men","page":"men","title":"Men’s collection — ULKA","category":"Men"},
+  {"path":"/women","label":"Women","icon":"women","page":"women","title":"Women’s collection — ULKA","category":"Women"}
+]

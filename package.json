@@ -1,0 +1,38 @@
+{
+  "name": "ulka-preview",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node prepare-react.cjs && tsc --noEmit && vite build && node build-routes.cjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node check-build.cjs && node check-routes.cjs && node check-react-nav.mjs && node check-hero-video.cjs && node check-brand-intro.cjs && node check-storefront.cjs",
+    "build:portable": "node prepare-react.cjs && tsc --noEmit && node portable-build.mjs && node build-routes.cjs"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "clsx": "^2.1.1",
+    "framer-motion": "^15.0.2",
+    "gsap": "^3.12.7",
+    "lucide-react": "^1.89.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.0.0"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^29.1.0",
+    "@rollup/plugin-json": "^6.2.0",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/wasm-node": "^4.70.1",
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "jsdom": "^31.0.1",
+    "tailwindcss": "^4.0.0",
+    "terser": "^5.51.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}
