@@ -9,3 +9,10 @@ html,body{max-width:100%;overflow-x:clip}
 @media(max-width:650px){.home-highlight{padding:45px 7%;align-items:start;flex-direction:column}.about-introduction{padding:45px 7% 35px}}
 @media(max-width:500px){.hero-nav .dock-item[data-nav-index="2"].is-active .dock-label{width:88px!important}.hero-nav .symbol-nav{max-width:calc(100vw - 24px)}}
 @media(prefers-reduced-motion:reduce){#main-content{animation:none!important}}
+
+/* Supplied photography: preserve full framing and original colour. */
+.product[data-source="supplied"] .product-photo img{object-fit:contain;object-position:center;filter:none;padding:8px}
+.product[data-source="supplied"]:hover .product-photo img{transform:scale(1.015)}
+.product-description{margin:0 0 12px;font-size:12px;color:var(--muted)}
+.product-description summary{font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.product-description p{min-height:0}.product-description small{display:block;margin:8px 0;font-size:10px}

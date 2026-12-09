@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');
 const html=fs.readFileSync('index.html','utf8');
-const expected={'/':3,'/about':0,'/collections':6,'/men':2,'/women':2};
+const expected={'/':3,'/about':0,'/collections':10,'/men':3,'/women':3};
 const tick=()=>new Promise(resolve=>setTimeout(resolve,25));
 async function load(route){
  const errors=[];const console=new VirtualConsole();console.on('jsdomError',error=>errors.push(error.message));
@@ -26,8 +26,9 @@ function assertRoute(t,route){
  if(route==='/'){assert(t.d.querySelector('main .hero'));assert(!t.d.querySelector('main #discover'));assert(!t.d.querySelector('main #story'))}
  else{assert(!t.d.querySelector('main .hero'));assert(!t.d.querySelector('main #home-highlight'))}
  if(route==='/about'){assert(t.d.querySelector('main #story'));assert(!t.d.querySelector('main #collection'))}
- if(route==='/men')assert.deepEqual(ids(t.d),[1,4]);if(route==='/women')assert.deepEqual(ids(t.d),[2,5]);
- for(const img of t.d.querySelectorAll('main img'))assert.equal(new URL(img.src).pathname,'/hero.png');
+ if(route==='/men')assert.deepEqual(ids(t.d),[1,4,7]);if(route==='/women')assert.deepEqual(ids(t.d),[2,5,8]);
+ for(const img of t.d.querySelectorAll('main img'))assert(fs.existsSync('public'+new URL(img.src).pathname),'Image must exist: '+img.src);
+ if(route==='/')assert.deepEqual(ids(t.d),[7,8,9]);
 }
 (async()=>{
  for(const route of Object.keys(expected)){
@@ -45,11 +46,12 @@ function assertRoute(t,route){
  click(t.d,'#bag');assert(t.d.querySelector('#bag-dialog[open]'));click(t.d,'#account');assert(t.d.querySelector('#account-dialog[open]'));
  click(t.d,'[data-qty="0"][data-delta="-1"]');assert.equal(t.d.getElementById('bag-count').textContent,'1');
  t.w.ulkaRouter.navigate('/men');click(t.d,'button[data-filter="Oud"]');assert.deepEqual(ids(t.d),[1,4]);assert.equal(t.w.location.pathname,'/men');
- t.w.ulkaRouter.navigate('/women');click(t.d,'button[data-filter="Celestial"]');assert.deepEqual(ids(t.d),[2,5]);
- t.w.ulkaRouter.navigate('/collections');click(t.d,'button[data-filter="Unisex"]');assert.deepEqual(ids(t.d),[3,6]);
+ t.w.ulkaRouter.navigate('/women');click(t.d,'button[data-filter="Celestial"]');assert.deepEqual(ids(t.d),[2,5,8]);
+ t.w.ulkaRouter.navigate('/collections');click(t.d,'button[data-filter="Unisex"]');assert.deepEqual(ids(t.d),[3,6,9,10]);
  click(t.d,'button[data-filter="Oud"]');assert.deepEqual(ids(t.d),[6]);const filtered=t.w.location.pathname+t.w.location.search;
  const refresh=await load(filtered);assert.deepEqual(ids(refresh.d),[6]);refresh.dom.window.close();
  click(t.d,'#search');const input=t.d.getElementById('fragrance-search');input.value='Luna';input.dispatchEvent(new t.w.Event('input'));click(t.d,'#search-results a');assertRoute(t,'/women');assert(!t.d.querySelector('#search-dialog[open]'));
+ for(const [term,route,id] of [['Oeno','/men',7],['Candy','/women',8],['Classico','/collections',9],['Nude Vanilla','/collections',10]]){click(t.d,'#search');input.value=term;input.dispatchEvent(new t.w.Event('input'));assert(t.d.querySelector('#search-results').textContent.includes(term));click(t.d,'#search-results a');assert.equal(t.w.location.pathname,route);assert(t.d.querySelector('[data-add=\"'+id+'\"]'))}
  t.w.ulkaRouter.navigate('/men');t.w.ulkaRouter.navigate('/about');t.w.history.back();await tick();assertRoute(t,'/men');t.w.history.forward();await tick();assertRoute(t,'/about');
  t.w.ulkaRouter.navigate('/');const oldVideo=t.d.getElementById('hero-video');click(t.d,'#motion');assert(oldVideo.paused);t.w.ulkaRouter.navigate('/men');assert(!oldVideo.isConnected);assert(oldVideo.paused);t.w.ulkaRouter.navigate('/');assert.notEqual(t.d.getElementById('hero-video'),oldVideo);assert(t.d.getElementById('hero-video').paused);
  assert.deepEqual(t.errors,[]);t.dom.window.close();

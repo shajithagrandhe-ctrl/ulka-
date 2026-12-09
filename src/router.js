@@ -100,8 +100,8 @@
   const input=document.getElementById('fragrance-search'),results=document.getElementById('search-results');
   function search(){
     const term=input.value.trim().toLowerCase();
-    const matches=perfumes.filter(p=>[p.name,p.notes,p.category,p.collection].join(' ').toLowerCase().includes(term));
-    results.innerHTML=matches.length?matches.map(p=>`<a href="${href(p.category==='Unisex'?'/collections?category=Unisex':'/'+p.category.toLowerCase())}"><span>${p.name}<small>${p.notes}</small></span><span>${money(p.price)}</span></a>`).join(''):'<p>No matching fragrances. Try a note such as oud or magnolia.</p>';
+    const matches=perfumes.filter(p=>[p.name,p.notes,p.description,p.category,p.collection].join(' ').toLowerCase().includes(term));
+    results.innerHTML=matches.length?matches.map(p=>`<a href="${href(p.category==='Unisex'?'/collections?category=Unisex':'/'+p.category.toLowerCase())}"><span>${p.name}<small>${p.notes||p.description}</small></span><span>${money(p.price)}</span></a>`).join(''):'<p>No matching fragrances. Try a note such as oud or magnolia.</p>';
   }
   listen(input,'input',search);
   document.getElementById('search').onclick=()=>{search();document.getElementById('search-dialog').showModal();input.focus()};

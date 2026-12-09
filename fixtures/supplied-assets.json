@@ -1,0 +1,32 @@
+[
+  {
+    "source": "b4291fe5-8d72-4f4b-b929-9f29b55e17ba.jpg",
+    "path": "/products/oeno-water.jpg",
+    "bytes": 207442,
+    "sha256": "5f2c93e12f2ccf4a445f03b91778a1d0d038566bf17713dad4a913800369367d"
+  },
+  {
+    "source": "a66c79a1-1946-4236-ad3f-04c733da6fae.jpg",
+    "path": "/products/candy-boo.jpg",
+    "bytes": 49573,
+    "sha256": "e55b6321092a44d9ac49dc861ee4a7d99214e5fd08a388cf381b6a9639645e1e"
+  },
+  {
+    "source": "f08f2bda-3e8e-4e54-aa45-c1f60c5fcdae.jpg",
+    "path": "/products/classico.jpg",
+    "bytes": 86195,
+    "sha256": "262cc3d5f824bbffd845aef2e1f1e3d1bdc2f1a4b2edca4909eae0063e52f5c4"
+  },
+  {
+    "source": "604eaded-916c-47b6-818b-3a937dcc8439.jpg",
+    "path": "/products/nude-vanilla.jpg",
+    "bytes": 81975,
+    "sha256": "389f04a9eb00a7e7ba7567c974118104863fe074563a14852f70bd0ab08d8a9f"
+  },
+  {
+    "source": "gemini_generated_video_8dd6a5b5.mp4",
+    "path": "/videos/ulka-hero.mp4",
+    "bytes": 3976098,
+    "sha256": "50624be1ca1641104bae4069ac8bb17c67fa0bf623fba142478367f8c72aefb9"
+  }
+]

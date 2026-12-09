@@ -5,13 +5,14 @@ assert(css.includes('position:absolute;inset:0;display:block;width:100%;height:1
 assert(css.includes('z-index:1')&&css.includes('z-index:3'));
 assert(css.includes('object-position:50% 50%')&&css.includes('object-position:60% 50%')&&css.includes('object-position:70% 50%'));
 const tag=html.match(/<video\b[^>]*id="hero-video"[^>]*>/)?.[0];assert(tag);
+assert(tag.includes('src="/videos/ulka-hero.mp4"'),'Home must use the newly supplied hero asset');
 for(const attr of ['autoplay','muted','loop','playsinline'])assert(new RegExp('\\s'+attr+'(?:\\s|>)').test(tag));
 assert(!tag.includes('controls'));assert(tag.includes('preload="metadata"'));assert(tag.includes('poster="/hero.png"'));assert.equal((html.match(/id="hero-video"/g)||[]).length,1);
-const source='watermark-removed-gemini_generated_video_43667efd.mp4';
+const source='videos/ulka-hero.mp4';
 const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
-assert.equal(hash('public/'+source),'72452b645ea8cc5c958b993104d5126baa0b3191500fdb4b61a92bbd95bedc8e');assert.equal(hash('public/'+source),hash('dist/'+source));
+assert.equal(hash('public/'+source),'50624be1ca1641104bae4069ac8bb17c67fa0bf623fba142478367f8c72aefb9');assert.equal(hash('public/'+source),hash('dist/'+source));
 const standalone=fs.readFileSync('ULKA-Homepage-Preview.html','utf8');
-const embedded=standalone.match(/"\/watermark-removed-gemini_generated_video_43667efd.mp4":"data:video\/mp4;base64,([^\"]+)"/);assert(embedded);assert.equal(crypto.createHash('sha256').update(Buffer.from(embedded[1],'base64')).digest('hex'),hash('public/'+source));
+const embedded=standalone.match(/"\/videos\/ulka-hero.mp4":"data:video\/mp4;base64,([^\"]+)"/);assert(embedded);assert.equal(crypto.createHash('sha256').update(Buffer.from(embedded[1],'base64')).digest('hex'),hash('public/'+source));
 assert.equal((standalone.match(/data:video\/mp4;base64,/g)||[]).length,2);
 const code=fs.readFileSync('src/hero-video.js','utf8');new vm.Script(code);assert(!/\.load\(|currentTime\s*=|\.src\s*=/.test(code),'native looping must not reload or manually reset the source');
 function fixture({reject=false,reduced=false}={}){
