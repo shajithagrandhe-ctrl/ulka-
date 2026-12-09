@@ -13,4 +13,4 @@ const scripts=['storefront','hero-video','router','brand-intro'].map(name=>'<scr
 source=source.replace('<!--SCRIPTS-->',scripts+'<script type="module" src="/src/main.tsx"></script>');
 source=source.replaceAll('hero.jpg','/hero.png').replaceAll('src="watermark-removed-gemini_generated_video_43667efd.mp4"','src="/watermark-removed-gemini_generated_video_43667efd.mp4"');
 fs.writeFileSync('index.html',source);
-console.log('Generated shared layout and five inert page templates; only the router mounts page content');
+console.log('Generated shared layout and route page templates; only the router mounts page content');

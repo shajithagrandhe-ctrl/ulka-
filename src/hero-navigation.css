@@ -18,3 +18,19 @@ body:not([data-screen=home]) .hero-nav{position:relative;height:116px;background
 @media(max-width:500px){.hero-nav{padding:23px 5% 0;gap:20px}.nav-logo{font-size:28px}.nav-actions{gap:17px}.hero-nav .symbol-nav{max-width:calc(100vw - 28px);gap:2px;padding:4px}.hero-nav .dock-item{min-width:44px;width:44px;padding:0}.hero-nav .dock-label{position:absolute;top:53px;left:50%;transform:translateX(-50%);color:#242321;background:#f5f3f0ed;backdrop-filter:blur(8px);border-radius:12px;font-size:11px;text-align:center;width:0!important;margin:0!important;padding:0;pointer-events:none}.hero-nav .dock-item.is-active .dock-label{width:80px!important;padding:4px 6px}.hero-nav .dock-item[data-nav-index="5"].is-active .dock-label{width:88px!important}.hero-content{padding-top:205px}.hero{height:850px;min-height:810px}.hero-brand{font-size:91px}.hero-nav .nav-popover{top:170px;max-width:calc(100vw - 32px)}body[data-screen=about] .story-photo{height:330px}body:not([data-screen=home]) .hero-nav{height:182px}}
 @media(max-width:350px){.hero-nav .symbol-nav{gap:0}.hero-nav .dock-item{min-width:40px;width:40px}.nav-actions{gap:11px}}
 @media(prefers-reduced-motion:reduce){.hero-nav .dock-label{transition:none}}
+
+/* One shared surface language, with contrast matched to the route beneath it. */
+.hero-nav{--nav-ink:#252525;--nav-surface:rgba(255,255,255,.5);--nav-edge:rgba(0,0,0,.1);--nav-hover:rgba(0,0,0,.065);--nav-badge-ink:#fff;color:var(--nav-ink)}
+body[data-screen="home"] .hero-nav{--nav-ink:#f7f7f7;--nav-surface:rgba(18,18,18,.22);--nav-edge:rgba(255,255,255,.17);--nav-hover:rgba(255,255,255,.1);--nav-badge-ink:#171717}
+.hero-nav .nav-logo{color:var(--nav-ink);transition:color .22s ease}
+.hero-nav .nav-logo small{display:block;margin:7px 0 0 1px;font:500 7px/1.4 Manrope,Arial,sans-serif;letter-spacing:.25em;color:inherit;white-space:nowrap}
+.hero-nav .nav-actions{gap:4px;padding:4px 6px;border:1px solid var(--nav-edge);border-radius:999px;background:var(--nav-surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background-color .22s ease,border-color .22s ease,color .22s ease}
+.hero-nav .nav-actions button{width:36px;height:40px;border-radius:50%;color:var(--nav-ink);transition:color .22s ease,background-color .2s ease}
+.hero-nav .nav-actions button:hover{opacity:1;background:var(--nav-hover);color:var(--nav-ink)}
+.hero-nav #bag-count{background:var(--nav-ink);color:var(--nav-badge-ink);transition:color .22s ease,background-color .22s ease}
+.hero-nav :is(a,button):focus-visible{outline-color:var(--nav-ink)}
+.hero-nav .dock-item[data-nav-index="2"].is-active .dock-label{width:78px}
+.hero-nav .dock-item[data-nav-index="5"].is-active .dock-label{width:65px}
+@media(max-width:1100px){.hero-nav .dock-item[data-nav-index="2"].is-active .dock-label{width:72px}.hero-nav .dock-item[data-nav-index="5"].is-active .dock-label{width:55px}}
+@media(max-width:500px){.hero-nav .dock-item[data-nav-index="2"].is-active .dock-label{width:88px!important}.hero-nav .dock-item[data-nav-index="5"].is-active .dock-label{width:80px!important}}
+@media(prefers-reduced-motion:reduce){.hero-nav .nav-actions,.hero-nav .nav-actions button,.hero-nav .nav-logo,.hero-nav #bag-count{transition:none}}

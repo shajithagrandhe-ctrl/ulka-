@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Home, Sun, Moon, Layers, Info, type LucideIcon } from "lucide-react";
+import { Home, Sun, Moon, Sparkle, Layers, Info, type LucideIcon } from "lucide-react";
 import routes from '@/src/routes.json';
 import { cn } from "@/lib/utils";
 
-const icons:Record<string,LucideIcon>={home:Home,about:Info,collections:Layers,men:Sun,women:Moon};
+const icons:Record<string,LucideIcon>={home:Home,about:Info,collections:Layers,men:Sun,women:Moon,unisex:Sparkle};
 export const navItems=routes.map(route=>({...route,icon:icons[route.icon]}));
 
 type BottomNavBarProps = {

@@ -1,11 +1,12 @@
 "use client"
 
-import React, { useRef, useState, useEffect } from "react"
+import React, { useRef, useState, useEffect, useLayoutEffect } from "react"
 import { createPortal } from "react-dom"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 
 gsap.registerPlugin(useGSAP)
+const useClientLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect
 
 export interface RippleRevealWaveProps {
   color1?: string
@@ -22,8 +23,8 @@ export interface RippleRevealWaveProps {
 }
 
 export function RippleRevealWave({
-  color1 = "#F5C225", color2 = "#F05C15", color3 = "#CE2518",
-  duration = 0.85, staggerOverlap = 0.58, ease = "power3.inOut",
+  color1 = "#171717", color2 = "#777777", color3 = "#d5d5d5",
+  duration = 0.28, staggerOverlap = 0.22, ease = "power3.inOut",
   onComplete, onCovered, style, className, children,
 }: RippleRevealWaveProps) {
   const [isComplete, setIsComplete] = useState(false)
@@ -36,7 +37,7 @@ export function RippleRevealWave({
   const callbacks = useRef({ onComplete, onCovered })
   callbacks.current = { onComplete, onCovered }
 
-  useEffect(() => { setMounted(true) }, [])
+  useClientLayoutEffect(() => { setMounted(true) }, [])
 
   useGSAP(() => {
     if (!mounted) return
@@ -56,15 +57,14 @@ export function RippleRevealWave({
     const initialMask = "radial-gradient(circle at 50% 0px, transparent 0px, #000 1px)"
     panel.style.maskImage = initialMask
     panel.style.webkitMaskImage = initialMask
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = "hidden"
-    callbacks.current.onCovered?.()
+    gsap.set(containerRef.current, { opacity: 0 })
     const tl = gsap.timeline({ onComplete: () => {
-      document.body.style.overflow = previousOverflow
       setIsComplete(true)
       callbacks.current.onComplete?.()
     } })
-    tl.to(l2, { clipPath: circle, WebkitClipPath: circle, duration, ease }, 0.05)
+    tl.to(containerRef.current, { opacity: 1, duration: 0.05 }, 0)
+    tl.call(() => callbacks.current.onCovered?.(), [], 0.05)
+    tl.to(l2, { clipPath: circle, WebkitClipPath: circle, duration, ease }, 0.02)
     tl.to(l3, { clipPath: circle, WebkitClipPath: circle, duration, ease }, `-=${staggerOverlap}`)
     const holeObj = { value: 0 }
     tl.to(holeObj, { value: maxRadius, duration, ease, onUpdate: () => {
@@ -72,14 +72,15 @@ export function RippleRevealWave({
       panel.style.maskImage = mask
       panel.style.webkitMaskImage = mask
     } }, `-=${staggerOverlap}`)
-    return () => { tl.kill(); document.body.style.overflow = previousOverflow }
+    tl.to(containerRef.current, { opacity: 0, duration: 0.06 }, "-=0.06")
+    return () => { tl.kill() }
   }, { scope: containerRef, dependencies: [mounted, color1, color2, color3, duration, staggerOverlap, ease], revertOnUpdate: true })
 
   if (isComplete || !mounted || typeof document === "undefined") return null
   return createPortal(
-    <div ref={containerRef} className={className} role="status" aria-label="Opening screen" style={{
-      position: "fixed", inset: 0, width: "100vw", height: "100dvh", zIndex: 999999,
-      pointerEvents: "auto", backgroundColor: "transparent", overflow: "hidden", ...style,
+    <div ref={containerRef} className={className} aria-hidden="true" data-route-transition style={{
+      position: "fixed", inset: 0, width: "100%", height: "100dvh", zIndex: 999999,
+      pointerEvents: "none", opacity: 0, backgroundColor: "transparent", overflow: "hidden", ...style,
     }}>
       <div ref={panelRef} style={{ position: "absolute", inset: 0, willChange: "mask-image, -webkit-mask-image" }}>
         <div ref={layer1Ref} style={{ position: "absolute", inset: 0, backgroundColor: color1, willChange: "clip-path" }} />

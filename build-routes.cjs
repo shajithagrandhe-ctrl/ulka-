@@ -2,4 +2,4 @@ const fs=require('node:fs');
 const routes=JSON.parse(fs.readFileSync('src/routes.json','utf8'));
 const entry=fs.readFileSync('dist/index.html');
 for(const route of routes){if(route.path==='/')continue;fs.mkdirSync('dist'+route.path,{recursive:true});fs.writeFileSync('dist'+route.path+'/index.html',entry)}
-console.log('Emitted direct-entry HTML for all five URL routes');
+console.log('Emitted direct-entry HTML for all '+routes.length+' URL routes');
