@@ -24,7 +24,7 @@ export interface RippleRevealWaveProps {
 
 export function RippleRevealWave({
   color1 = "#171717", color2 = "#777777", color3 = "#d5d5d5",
-  duration = 0.28, staggerOverlap = 0.22, ease = "power3.inOut",
+  duration = 0.62, staggerOverlap = 0.40, ease = "sine.inOut",
   onComplete, onCovered, style, className, children,
 }: RippleRevealWaveProps) {
   const [isComplete, setIsComplete] = useState(false)
@@ -54,25 +54,19 @@ export function RippleRevealWave({
     const circle = `circle(${maxRadius}px at 50% 0px)`
     gsap.set(l1, { clipPath: circle, WebkitClipPath: circle })
     gsap.set([l2, l3], { clipPath: "circle(0px at 50% 0px)", WebkitClipPath: "circle(0px at 50% 0px)" })
-    const initialMask = "radial-gradient(circle at 50% 0px, transparent 0px, #000 1px)"
-    panel.style.maskImage = initialMask
-    panel.style.webkitMaskImage = initialMask
+    // Clip the panel directly instead of repainting a radial-gradient mask each frame.
+    gsap.set(panel, { clipPath: circle, WebkitClipPath: circle })
     gsap.set(containerRef.current, { opacity: 0 })
     const tl = gsap.timeline({ onComplete: () => {
       setIsComplete(true)
       callbacks.current.onComplete?.()
     } })
-    tl.to(containerRef.current, { opacity: 1, duration: 0.05 }, 0)
-    tl.call(() => callbacks.current.onCovered?.(), [], 0.05)
-    tl.to(l2, { clipPath: circle, WebkitClipPath: circle, duration, ease }, 0.02)
+    tl.to(containerRef.current, { opacity: 1, duration: 0.16, ease: "sine.out" }, 0)
+    tl.call(() => callbacks.current.onCovered?.(), [], 0.16)
+    tl.to(l2, { clipPath: circle, WebkitClipPath: circle, duration, ease }, 0.06)
     tl.to(l3, { clipPath: circle, WebkitClipPath: circle, duration, ease }, `-=${staggerOverlap}`)
-    const holeObj = { value: 0 }
-    tl.to(holeObj, { value: maxRadius, duration, ease, onUpdate: () => {
-      const mask = `radial-gradient(circle at 50% 0px, transparent ${holeObj.value}px, #000 ${holeObj.value + 1}px)`
-      panel.style.maskImage = mask
-      panel.style.webkitMaskImage = mask
-    } }, `-=${staggerOverlap}`)
-    tl.to(containerRef.current, { opacity: 0, duration: 0.06 }, "-=0.06")
+    tl.to(panel, { clipPath: "circle(0px at 50% 0px)", WebkitClipPath: "circle(0px at 50% 0px)", duration, ease }, `-=${staggerOverlap}`)
+    tl.to(containerRef.current, { opacity: 0, duration: 0.18, ease: "sine.in" }, "-=0.18")
     return () => { tl.kill() }
   }, { scope: containerRef, dependencies: [mounted, color1, color2, color3, duration, staggerOverlap, ease], revertOnUpdate: true })
 
@@ -82,7 +76,7 @@ export function RippleRevealWave({
       position: "fixed", inset: 0, width: "100%", height: "100dvh", zIndex: 999999,
       pointerEvents: "none", opacity: 0, backgroundColor: "transparent", overflow: "hidden", ...style,
     }}>
-      <div ref={panelRef} style={{ position: "absolute", inset: 0, willChange: "mask-image, -webkit-mask-image" }}>
+      <div ref={panelRef} style={{ position: "absolute", inset: 0, willChange: "clip-path" }}>
         <div ref={layer1Ref} style={{ position: "absolute", inset: 0, backgroundColor: color1, willChange: "clip-path" }} />
         <div ref={layer2Ref} style={{ position: "absolute", inset: 0, backgroundColor: color2, clipPath: "circle(0px at 50% 0px)", WebkitClipPath: "circle(0px at 50% 0px)", willChange: "clip-path" }} />
         <div ref={layer3Ref} style={{ position: "absolute", inset: 0, backgroundColor: color3, clipPath: "circle(0px at 50% 0px)", WebkitClipPath: "circle(0px at 50% 0px)", willChange: "clip-path" }} />

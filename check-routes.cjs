@@ -15,15 +15,23 @@ async function load(route,reduced=false){
  }});
  const built=fs.readFileSync('dist/index.html','utf8');const entry=built.match(/<script[^>]+src="(\/assets\/[^\"]+\.js)"/)[1];
  const code=fs.readFileSync('dist'+entry,'utf8');dom.window.eval('(function(){"use strict";\n'+code+'\n})();');
+ // Wait for the actual React navigation to replace its static fallback before
+ // exercising transition events; fixed 25 ms waits race on slower machines.
+ for(let attempt=0;attempt<60&&!dom.window.document.querySelector('header nav .dock-label[style]');attempt++)await tick();
+ assert(dom.window.document.querySelector('header nav .dock-label[style]'),'React navigation did not mount');
  await tick();assert.deepEqual(errors,[],route+' has script errors');return {dom,w:dom.window,d:dom.window.document,errors};
 }
 function ids(d){return [...d.querySelectorAll('main [data-add]')].map(b=>Number(b.dataset.add))}
 function click(d,selector){const el=d.querySelector(selector);assert(el,'Missing '+selector);el.click()}
+function changeHistory(t,direction){return new Promise((resolve,reject)=>{
+ const timer=setTimeout(()=>reject(new Error('History navigation timed out')),5000);
+ t.w.addEventListener('popstate',()=>{clearTimeout(timer);resolve()},{once:true});t.w.history[direction]();
+})}
 function assertRoute(t,route){
  assert.equal(t.w.location.pathname,route);assert.equal(t.d.querySelectorAll('main .product').length,expected[route]);
  assert.equal(t.w.__lastScrollTop,0);assert.equal(t.d.querySelectorAll('main section[hidden]').length,0);
  const nav=t.d.querySelector('header nav');assert.equal(nav.querySelectorAll('a').length,6);assert.equal(nav.querySelector('[aria-current="page"]').getAttribute('href'),route);
- if(route==='/'){assert(t.d.querySelector('main .hero'));assert(!t.d.querySelector('main #discover'));assert(!t.d.querySelector('main #story'))}
+ if(route==='/'){assert(t.d.querySelector('main .hero'));assert(!t.d.querySelector('main .hero img'));assert(!t.d.querySelector('main .hero video').hasAttribute('poster'));assert(!t.d.querySelector('main #discover'));assert(!t.d.querySelector('main #story'))}
  else{assert(!t.d.querySelector('main .hero'));assert(!t.d.querySelector('main #home-highlight'))}
  if(route==='/about'){assert(t.d.querySelector('main #story'));assert(!t.d.querySelector('main #collection'))}
  if(route==='/unisex')assert.deepEqual(ids(t.d),[3,6,9,10]);
@@ -53,7 +61,7 @@ function assertRoute(t,route){
  const refresh=await load(filtered);assert.deepEqual(ids(refresh.d),[6]);refresh.dom.window.close();
  click(t.d,'#search');const input=t.d.getElementById('fragrance-search');input.value='Luna';input.dispatchEvent(new t.w.Event('input'));click(t.d,'#search-results a');assertRoute(t,'/women');assert(!t.d.querySelector('#search-dialog[open]'));
  for(const [term,route,id] of [['Oeno','/men',7],['Candy','/women',8],['Classico','/unisex',9],['Nude Vanilla','/unisex',10]]){click(t.d,'#search');input.value=term;input.dispatchEvent(new t.w.Event('input'));assert(t.d.querySelector('#search-results').textContent.includes(term));click(t.d,'#search-results a');assert.equal(t.w.location.pathname,route);assert(t.d.querySelector('[data-add=\"'+id+'\"]'))}
- t.w.ulkaRouter.navigate('/men');t.w.ulkaRouter.navigate('/about');t.w.history.back();await tick();assertRoute(t,'/men');t.w.history.forward();await tick();assertRoute(t,'/about');
+ t.w.ulkaRouter.navigate('/men');t.w.ulkaRouter.navigate('/about');await changeHistory(t,'back');assertRoute(t,'/men');await changeHistory(t,'forward');assertRoute(t,'/about');
  t.w.ulkaRouter.navigate('/');const oldVideo=t.d.getElementById('hero-video');click(t.d,'#motion');assert(oldVideo.paused);t.w.ulkaRouter.navigate('/men');assert(!oldVideo.isConnected);assert(oldVideo.paused);t.w.ulkaRouter.navigate('/');assert.notEqual(t.d.getElementById('hero-video'),oldVideo);assert(t.d.getElementById('hero-video').paused);
  assert.deepEqual(t.errors,[]);t.dom.window.close();
 
@@ -74,7 +82,8 @@ function assertRoute(t,route){
   t.w.ulkaRouter.navigate(destination);assert.equal(t.w.location.pathname+t.w.location.search,destination);
   const overlays=t.d.querySelectorAll('[data-route-transition]');assert.equal(overlays.length,1);assert.equal(overlays[0].style.pointerEvents,'none');assert.notEqual(t.d.body.style.overflow,'hidden');
  }
- await new Promise(resolve=>setTimeout(resolve,700));assert.equal(t.d.querySelectorAll('[data-route-transition]').length,0);
+ await new Promise(resolve=>setTimeout(resolve,550));assert.equal(t.d.querySelectorAll('[data-route-transition]').length,1,'transition must remain visible beyond the previous fast timing');
+ await new Promise(resolve=>setTimeout(resolve,900));assert.equal(t.d.querySelectorAll('[data-route-transition]').length,0);
  t.w.ulkaRouter.navigate('/men');assert.equal(t.d.querySelectorAll('[data-route-transition]').length,0,'same URL does not replay');
  assert.deepEqual(t.errors,[]);t.dom.window.close();
  t=await load('/men',true);t.w.ulkaRouter.navigate('/women');assert.equal(t.w.location.pathname,'/women');assert.equal(t.d.querySelectorAll('[data-route-transition]').length,0);assert.deepEqual(t.errors,[]);t.dom.window.close();
