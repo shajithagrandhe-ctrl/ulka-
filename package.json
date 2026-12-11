@@ -7,7 +7,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "node prepare-react.cjs && tsc --noEmit && vite build && node build-routes.cjs",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node check-build.cjs && node check-routes.cjs && node check-react-nav.mjs && node check-hero-video.cjs && node check-brand-intro.cjs && node check-storefront.cjs",
+    "test": "node check-build.cjs && node check-routes.cjs && node check-react-nav.mjs && node check-hero-video.cjs && node check-brand-intro.cjs && node check-storefront.cjs && node check-product-previews.cjs",
     "build:portable": "node prepare-react.cjs && tsc --noEmit && node portable-build.mjs && node build-routes.cjs"
   },
   "dependencies": {

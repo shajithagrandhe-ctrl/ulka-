@@ -10,7 +10,7 @@
     const listen=(target,event,fn)=>{target.addEventListener(event,fn);removeListeners.push(()=>target.removeEventListener(event,fn))};
     video.muted=true;video.defaultMuted=true;video.volume=0;
     const available=()=>!userPaused&&!failed&&!hero.hidden&&!document.hidden&&document.documentElement.dataset.ulkaIntroActive!=='true';
-    function updateButton(){if(disposed)return;const paused=video.paused||failed;button.textContent=paused?'\u25b7':'\u2161';button.disabled=false;button.setAttribute('aria-label',failed?'Retry background video':paused?'Play background video':'Pause background video');button.setAttribute('aria-pressed',String(paused));document.body.classList.toggle('paused',paused)}
+    function updateButton(){if(disposed)return;const paused=video.paused||failed;button.textContent=failed?'Retry background video':paused?'Play background video':'Pause background video';button.disabled=false;button.setAttribute('aria-label',failed?'Retry background video':paused?'Play background video':'Pause background video');button.setAttribute('aria-pressed',String(paused));document.body.classList.toggle('paused',paused)}
     function fallback(status){if(disposed)return;blocked=status==='blocked';video.dataset.ready='false';hero.dataset.videoStatus=status;updateButton()}
     function showFrame(){
       // Decoded data is enough. A hidden/compositor-throttled video may never fire

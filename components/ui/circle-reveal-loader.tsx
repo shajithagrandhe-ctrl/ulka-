@@ -80,8 +80,8 @@ export function RippleRevealWave({
         <div ref={layer1Ref} style={{ position: "absolute", inset: 0, backgroundColor: color1, willChange: "clip-path" }} />
         <div ref={layer2Ref} style={{ position: "absolute", inset: 0, backgroundColor: color2, clipPath: "circle(0px at 50% 0px)", WebkitClipPath: "circle(0px at 50% 0px)", willChange: "clip-path" }} />
         <div ref={layer3Ref} style={{ position: "absolute", inset: 0, backgroundColor: color3, clipPath: "circle(0px at 50% 0px)", WebkitClipPath: "circle(0px at 50% 0px)", willChange: "clip-path" }} />
+        {children}
       </div>
-      {children}
     </div>, document.body,
   )
 }

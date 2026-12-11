@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');
 const html=fs.readFileSync('index.html','utf8');
-const expected={'/':3,'/about':0,'/collections':10,'/men':3,'/women':3,'/unisex':4};
+const expected={'/':7,'/about':0,'/collections':14,'/men':4,'/women':4,'/unisex':6};
 const tick=()=>new Promise(resolve=>setTimeout(resolve,25));
 async function load(route,reduced=false){
  const errors=[];const console=new VirtualConsole();console.on('jsdomError',error=>errors.push(error.message));
@@ -34,10 +34,10 @@ function assertRoute(t,route){
  if(route==='/'){assert(t.d.querySelector('main .hero'));assert(!t.d.querySelector('main .hero img'));assert(!t.d.querySelector('main .hero video').hasAttribute('poster'));assert(!t.d.querySelector('main #discover'));assert(!t.d.querySelector('main #story'))}
  else{assert(!t.d.querySelector('main .hero'));assert(!t.d.querySelector('main #home-highlight'))}
  if(route==='/about'){assert(t.d.querySelector('main #story'));assert(!t.d.querySelector('main #collection'))}
- if(route==='/unisex')assert.deepEqual(ids(t.d),[3,6,9,10]);
- if(route==='/men')assert.deepEqual(ids(t.d),[1,4,7]);if(route==='/women')assert.deepEqual(ids(t.d),[2,5,8]);
+ if(route==='/unisex')assert.deepEqual(ids(t.d),[3,6,9,10,12,14]);
+ if(route==='/men')assert.deepEqual(ids(t.d),[1,4,7,13]);if(route==='/women')assert.deepEqual(ids(t.d),[2,5,8,11]);
  for(const img of t.d.querySelectorAll('main img'))assert(fs.existsSync('public'+new URL(img.src).pathname),'Image must exist: '+img.src);
- if(route==='/')assert.deepEqual(ids(t.d),[7,8,9]);
+ if(route==='/')assert.deepEqual(ids(t.d),[7,8,9,11,12,13,14]);
 }
 (async()=>{
  for(const route of Object.keys(expected)){
@@ -55,10 +55,10 @@ function assertRoute(t,route){
  click(t.d,'#bag');assert(t.d.querySelector('#bag-dialog[open]'));click(t.d,'#account');assert(t.d.querySelector('#account-dialog[open]'));
  click(t.d,'[data-qty="0"][data-delta="-1"]');assert.equal(t.d.getElementById('bag-count').textContent,'1');
  t.w.ulkaRouter.navigate('/men');click(t.d,'button[data-filter="Oud"]');assert.deepEqual(ids(t.d),[1,4]);assert.equal(t.w.location.pathname,'/men');
- t.w.ulkaRouter.navigate('/women');click(t.d,'button[data-filter="Celestial"]');assert.deepEqual(ids(t.d),[2,5,8]);
- t.w.ulkaRouter.navigate('/collections');click(t.d,'button[data-filter="Unisex"]');assert.deepEqual(ids(t.d),[3,6,9,10]);
- click(t.d,'button[data-filter="Oud"]');assert.deepEqual(ids(t.d),[6]);const filtered=t.w.location.pathname+t.w.location.search;
- const refresh=await load(filtered);assert.deepEqual(ids(refresh.d),[6]);refresh.dom.window.close();
+ t.w.ulkaRouter.navigate('/women');click(t.d,'button[data-filter="Celestial"]');assert.deepEqual(ids(t.d),[2,5,8,11]);
+ t.w.ulkaRouter.navigate('/collections');click(t.d,'button[data-filter="Unisex"]');assert.deepEqual(ids(t.d),[3,6,9,10,12,14]);
+ click(t.d,'button[data-filter="Oud"]');assert.deepEqual(ids(t.d),[6,12,14]);const filtered=t.w.location.pathname+t.w.location.search;
+ const refresh=await load(filtered);assert.deepEqual(ids(refresh.d),[6,12,14]);refresh.dom.window.close();
  click(t.d,'#search');const input=t.d.getElementById('fragrance-search');input.value='Luna';input.dispatchEvent(new t.w.Event('input'));click(t.d,'#search-results a');assertRoute(t,'/women');assert(!t.d.querySelector('#search-dialog[open]'));
  for(const [term,route,id] of [['Oeno','/men',7],['Candy','/women',8],['Classico','/unisex',9],['Nude Vanilla','/unisex',10]]){click(t.d,'#search');input.value=term;input.dispatchEvent(new t.w.Event('input'));assert(t.d.querySelector('#search-results').textContent.includes(term));click(t.d,'#search-results a');assert.equal(t.w.location.pathname,route);assert(t.d.querySelector('[data-add=\"'+id+'\"]'))}
  t.w.ulkaRouter.navigate('/men');t.w.ulkaRouter.navigate('/about');await changeHistory(t,'back');assertRoute(t,'/men');await changeHistory(t,'forward');assertRoute(t,'/about');
@@ -80,7 +80,7 @@ function assertRoute(t,route){
  // Changed URL/query routes animate once, immediately and without scroll/click locks.
  for(const destination of ['/women','/unisex','/unisex?collection=Oud','/about','/collections?collection=Celestial','/men']){
   t.w.ulkaRouter.navigate(destination);assert.equal(t.w.location.pathname+t.w.location.search,destination);
-  const overlays=t.d.querySelectorAll('[data-route-transition]');assert.equal(overlays.length,1);assert.equal(overlays[0].style.pointerEvents,'none');assert.notEqual(t.d.body.style.overflow,'hidden');
+  const overlays=t.d.querySelectorAll('[data-route-transition]');assert.equal(overlays.length,1);assert.equal(overlays[0].querySelector('.route-brand').parentElement.style.willChange,'clip-path','Brand text must leave with the splash');assert.equal(overlays[0].querySelector('.route-brand span').textContent,'ULKA');assert.equal(overlays[0].querySelector('.route-brand small').textContent,'BEYOND FASHION');assert.equal(overlays[0].style.pointerEvents,'none');assert.notEqual(t.d.body.style.overflow,'hidden');
  }
  await new Promise(resolve=>setTimeout(resolve,550));assert.equal(t.d.querySelectorAll('[data-route-transition]').length,1,'transition must remain visible beyond the previous fast timing');
  await new Promise(resolve=>setTimeout(resolve,900));assert.equal(t.d.querySelectorAll('[data-route-transition]').length,0);

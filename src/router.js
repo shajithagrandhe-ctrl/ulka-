@@ -58,6 +58,7 @@
     document.title=currentRoute.title;
     window.scrollTo({top:0,behavior:'instant'});
     if(!first)main.focus({preventScroll:true});
+    document.getElementById('motion').hidden=currentRoute.page!=='home';
     window.mountHeroVideo?.();
     window.dispatchEvent(new CustomEvent('ulka:route',{detail:{...currentRoute,animate:!first}}));
     window.dispatchEvent(new CustomEvent('ulka:screen',{detail:{name:document.body.dataset.screen,filter:currentRoute.filter}}));

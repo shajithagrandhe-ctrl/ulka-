@@ -19,5 +19,5 @@ export function HeroNavigation(){
     return ()=>{window.removeEventListener('ulka:route',update);media.removeEventListener('change',preference)};
   },[]);
   return <><BottomNavBar activeIndex={active} onSelect={index=>window.ulkaRouter.navigate(navItems[index].path)}/>
-    {transition!==null&&<RippleRevealWave key={transition} className="route-reveal" onComplete={()=>setTransition(current=>current===transition?null:current)}/>}</>;
+    {transition!==null&&<RippleRevealWave key={transition} className="route-reveal" onComplete={()=>setTransition(current=>current===transition?null:current)}><div className="route-brand"><span>ULKA</span><small>BEYOND FASHION</small></div></RippleRevealWave>}</>;
 }
