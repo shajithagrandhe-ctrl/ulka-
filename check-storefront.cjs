@@ -13,7 +13,7 @@ node('[data-size="1"]').value='100';click('[data-add]',{add:'1'});assert.equal(r
 click('[data-qty]',{qty:'0',delta:'-1'});click('[data-qty]',{qty:'0',delta:'-1'});assert.equal(read('cart.length'),1);assert.equal(read('cart[0].size'),'100');assert.equal(read('cart.reduce((n,p)=>n+p.price*p.qty,0)'),1699);
 for(const [filter,count]of [['All',30],['Men',9],['Women',9],['Unisex',12],['Celestial',19],['Oud',11]]){vm.runInContext('render('+JSON.stringify(filter)+')',ctx);assert.equal((node('#products').innerHTML.match(/<article/g)||[]).length,count)}
 node('#bag').onclick();assert.equal(node('#bag-dialog').open,true);node('#account').onclick();assert.equal(node('#account-dialog').open,true);
-console.log('Passed: six retained demo, four supplied products and four additional bottle concepts, all category/collection filters, adding both sizes, cart quantities/removal/subtotals, bag and account dialog actions.');
+console.log('Passed: 30 products including the six original demo identities and four supplied products, all category/collection filters, adding both sizes, cart quantities/removal/subtotals, bag and account dialog actions.');
 
 // Supplied products use the label-confirmed 100 ml volume and stated demo price.
 for(const id of [7,8,9,10]){

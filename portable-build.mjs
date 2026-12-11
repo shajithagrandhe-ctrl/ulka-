@@ -24,7 +24,7 @@ const minimized=await minify(output[0].code,{module:true,format:{comments:/^!/},
 const js=minimized.code;
 const styles=['styles','navigation','hero-navigation','hero-video','brand-intro','routing','redesign'].map(name=>fs.readFileSync('src/'+name+'.css','utf8')).join('\n');
 const candidates=new Set();
-function scan(directory){for(const name of fs.readdirSync(directory)){const file=path.join(directory,name);if(fs.statSync(file).isDirectory())scan(file);else if(/\.(?:tsx?|js|html)$/.test(name))for(const token of fs.readFileSync(file,'utf8').match(/[A-Za-z0-9_!:@/.\[\]%\-]+/g)||[])candidates.add(token)}}
+function scan(directory){for(const name of fs.readdirSync(directory)){const file=path.join(directory,name);if(fs.statSync(file).isDirectory())scan(file);else if(/\.(?:tsx?|js|html)$/.test(name))for(const token of fs.readFileSync(file,'utf8').match(/[A-Za-z0-9_!:@/.\[\]%#(),&*+=~\-]+/g)||[])candidates.add(token)}}
 scan('src');scan('components');
 const compiled=await compile(styles,{base:root,loadStylesheet:async(id,base)=>{const file=id==='tailwindcss'?require.resolve('tailwindcss/index.css'):path.resolve(base,id);return {content:fs.readFileSync(file,'utf8'),base:path.dirname(file)}}});
 const css=compiled.build([...candidates]);
