@@ -4,7 +4,7 @@ const icons=JSON.parse(fs.readFileSync('src/shared/nav-icons.json','utf8'));
 let source=fs.readFileSync('src/layout.html','utf8');
 const nav='<nav id="primary-nav" class="symbol-nav" aria-label="Fragrance navigation">'+routes.map((r,i)=>'<a class="dock-item" data-nav-index="'+i+'" aria-label="'+r.label+'" title="'+r.label+'" href="'+r.path+'">'+icons[r.icon]+'<span class="dock-label" aria-hidden="true">'+r.label+'</span></a>').join('')+'</nav>';
 source=source.replace('<!--PRIMARY_NAV-->',nav);
-const css=['styles','navigation','hero-navigation','hero-video','brand-intro','routing'].map(name=>'<link rel="stylesheet" href="/src/'+name+'.css">').join('');
+const css=['styles','navigation','hero-navigation','hero-video','brand-intro','routing','redesign'].map(name=>'<link rel="stylesheet" href="/src/'+name+'.css">').join('');
 source=source.replace('<!--HEAD-->',css+'<script data-ulka-intro-bootstrap>\n'+fs.readFileSync('src/brand-intro-bootstrap.js','utf8')+'\n</script>');
 const catalog=fs.readFileSync('src/shared/catalog.html','utf8');
 const pages=routes.map(r=>'<template id="page-'+r.page+'">'+fs.readFileSync('src/pages/'+r.page+'.html','utf8').replace('<!--CATALOG-->',()=>catalog)+'</template>').join('');
