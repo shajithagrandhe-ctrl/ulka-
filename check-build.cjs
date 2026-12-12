@@ -16,3 +16,5 @@ for(const asset of JSON.parse(fs.readFileSync('fixtures/supplied-assets.json','u
  const encoded='data:'+(asset.path.endsWith('.jpg')?'image/jpeg':'video/mp4')+';base64,'+bytes.toString('base64');assert(preview.includes(encoded));assert.equal(preview.split(encoded).length-1,1);
 }
 console.log('Passed: four exact original photos and archived hero video, unchanged original bytes, all production paths and one offline embedding per asset.');
+
+const commerce=fs.readFileSync("src/demo-commerce.js","utf8").trim();for(const target of ["index.html","dist/index.html","ULKA-Homepage-Preview.html"]){const content=fs.readFileSync(target,"utf8");assert(content.includes(commerce),target+" must contain the current checkout source")}

@@ -1,5 +1,7 @@
 # ULKA
 
-ULKA is a perfume storefront in a client-review/demo phase. Its line is Beyond Fashion. Customers explore Men, Women and Unisex fragrances, inspect products and build a bag. Real authentication, orders, inventory and payments are outside this redesign.
+ULKA is a perfume storefront in a client-review/demo phase. Its line is Beyond Fashion. Customers explore Men, Women and Unisex fragrances, inspect products and build a bag. Browser-local demo sign-up/sign-in, OTP recovery, saved delivery addresses, checkout and order history are supported. Real identity verification, inventory, payment capture and delivery are not connected.
 
 Confirmed redesign: a generated static three-bottle hero with Oeno Water, Candy Boo and Classico; featured products only on Home; the supplied split Women/Men photograph as category links; eight staged fragrance photographs in the supplied ColourWash component; at least 30 ULKA-branded products with varied shapes and colours; minimal collection grids with shopping controls in product popups. Existing supplied ULKA products keep their identities and photos. New catalogue records and proposed fragrance notes/prices are demo concepts. The loading intro and route-splash animation are immutable for this task.
+
+Demo shopping update: Collections opens the catalogue directly. Product popups support 1–99 quantity selection; bag lines support quantity changes and removal. Checkout requires demo sign-in, a validated delivery address, a choice of UPI/card/COD, review and explicit Place demo order confirmation. Passwords use salted PBKDF2 hashes; OTPs are simulated on screen and expire after five minutes. Data persists in this browser and is not a production authentication system.

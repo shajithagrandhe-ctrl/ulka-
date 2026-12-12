@@ -2,10 +2,10 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const script=fs.readFileSync('src/storefront.js','utf8');
 assert(script);const nodes=new Map(),listeners={};
 function node(selector){if(!nodes.has(selector))nodes.set(selector,{value:'50',textContent:'',innerHTML:'',attrs:{},classList:{add(){},remove(){},toggle(){return false}},setAttribute(key,value){this.attrs[key]=value},showModal(){this.open=true},close(){this.open=false},addEventListener(){}});return nodes.get(selector)}
-const document={querySelector:node,querySelectorAll:()=>[],addEventListener:(name,fn)=>listeners[name]=fn};
+const document={querySelector:node,querySelectorAll:()=>[],addEventListener:(name,fn)=>(listeners[name]??=[]).push(fn)};
 const ctx=vm.createContext({document,window:{ulkaPageConfig:{}},setTimeout:()=>1,clearTimeout(){},Set});vm.runInContext(script,ctx);
 const read=expression=>vm.runInContext(expression,ctx);
-const click=(selector,data)=>listeners.click({target:{closest:query=>query===selector?{dataset:data}:null}});
+const click=(selector,data)=>listeners.click.forEach(fn=>fn({target:{closest:query=>query===selector?{dataset:data}:null}}));
 assert.equal(read('perfumes.length'),30);assert.equal(read('cart.length'),0);
 click('[data-add]',{add:'1'});assert.equal(read('cart[0].qty'),1);assert.equal(read('cart[0].price'),1499);
 click('[data-add]',{add:'1'});assert.equal(read('cart[0].qty'),2);
