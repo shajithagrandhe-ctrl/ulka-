@@ -12,12 +12,16 @@ async function until(fn){for(let n=0;n<150;n++){if(fn())return;await pause()}thr
 (async()=>{
  let dom=load(),w=dom.window,d=w.document;
  const click=s=>{const e=d.querySelector(s);assert(e,'Missing '+s);e.click()};
- const fill=(s,values)=>{const f=d.querySelector(s);for(const [key,value]of Object.entries(values))f.elements[key].value=value;return f};
+ const fill=(s,values)=>{const f=d.querySelector(s);for(const [key,value]of Object.entries({...(values.identifier?{name:"Asha Demo"}:{}),...values}))f.elements[key].value=value;return f};
  const submit=s=>d.querySelector(s).requestSubmit();
  const account=()=>d.querySelector('#account-dialog'),checkout=()=>d.querySelector('#checkout-dialog');
  const fail=()=>d.querySelector('#account-content [data-commerce-error]')?.textContent;
  assert(!d.querySelector('#discover,.categories'));assert.equal(d.querySelectorAll('main .product').length,30);
  assert(d.querySelector('#checkout-start').disabled);
+ click('#account');assert(d.querySelector('.demo-login-details').textContent.includes('demo@ulka.test'));
+ click('[data-use-demo]');assert.equal(d.querySelector('#account-form').elements.name.value,'ULKA Demo');submit('#account-form');await until(()=>d.querySelector('[data-signout]'));
+ assert(d.querySelector('#account-content').textContent.includes('Hello, ULKA Demo'));click('[data-signout]');click('#account-dialog [data-close]');
+
  click('[data-product-open="7"]');click('[data-product-qty="1"]');click('[data-product-qty="1"]');
  assert.equal(d.querySelector('#detail-quantity').value,'3');click('#product-dialog [data-add]');assert.equal(d.querySelector('#bag-count').textContent,'3');
  click('[data-qty="0"][data-delta="-1"]');assert.equal(d.querySelector('#bag-count').textContent,'2');click('[data-qty="0"][data-delta="1"]');
@@ -26,7 +30,7 @@ async function until(fn){for(let n=0;n<150;n++){if(fn())return;await pause()}thr
  click('[data-auth-view="signup"]');assert(!d.querySelector('#account-form').checkValidity());
  const signup={name:'Asha Demo',mobile:'9876543210',location:'Vizag',email:'asha@example.test',password:'DemoOnly!42'};
  fill('#account-form',signup);submit('#account-form');await until(()=>checkout().open);
- const stored=JSON.parse(w.localStorage.getItem('ulka.demo.commerce.v1'));assert.equal(stored.users.length,1);assert(!JSON.stringify(stored).includes(signup.password));assert.equal(stored.users[0].passwordHash.length,64);
+ const stored=JSON.parse(w.localStorage.getItem('ulka.demo.commerce.v1'));assert.equal(stored.users.length,2);assert(!JSON.stringify(stored).includes(signup.password));assert.equal(stored.users.find(u=>u.email===signup.email).passwordHash.length,64);
  const address={name:'Asha Demo',mobile:'9876543210',street:'Flat 4, Demo Street',city:'Visakhapatnam',state:'Andhra Pradesh',pincode:'530001'};
  fill('#delivery-form',address);submit('#delivery-form');assert(d.querySelector('#payment-form'));assert.equal(d.querySelectorAll('.payment-option svg').length,3);
  assert(!d.querySelector('[autocomplete="cc-number"],[name="cvv"]'),'Never collect real payment credentials in demo');
@@ -41,6 +45,7 @@ async function until(fn){for(let n=0;n<150;n++){if(fn())return;await pause()}thr
  const reference=d.querySelector('.order-reference').textContent;click('[data-show-orders]');assert(account().open);assert(d.querySelector('#account-content').textContent.includes(reference));
  assert(d.querySelector('.saved-address').textContent.includes(address.street));click('[data-signout]');
  fill('#account-form',{identifier:signup.email,password:'Wrong123'});submit('#account-form');await until(()=>fail());assert(fail().includes('incorrect'));
+ fill('#account-form',{name:'Wrong Person',identifier:signup.email,password:signup.password});submit('#account-form');await until(()=>fail()?.includes('full name'));
  fill('#account-form',{identifier:signup.mobile,password:signup.password});submit('#account-form');await until(()=>d.querySelector('[data-signout]'));click('[data-signout]');
  // Recovery through mobile OTP: reject a wrong code, then accept the current one.
  click('[data-login-mode="otp"]');fill('#account-form',{identifier:signup.mobile});submit('#account-form');await until(()=>d.querySelector('#otp-form'));
@@ -64,6 +69,10 @@ async function until(fn){for(let n=0;n<150;n++){if(fn())return;await pause()}thr
  dom=load(snapshot);w=dom.window;d=w.document;assert.equal(d.querySelector('#bag-count').textContent,'2');
  click('#account');assert(d.querySelector('#account-form'),'Refresh requires sign-in in a new session');
  click('[data-auth-view="signup"]');fill('#account-form',signup);submit('#account-form');await until(()=>fail()?.includes('already uses'));
+
+ w.ulkaRouter.navigate('/about');assert(d.querySelector('#about-story-title'));assert(d.querySelector('#about-preview-title'));
+ const photos=[...d.querySelectorAll('main img')];assert.equal(new Set(photos.map(img=>img.getAttribute('src'))).size,3);for(const img of photos){assert(fs.existsSync('public'+new URL(img.src).pathname));assert(!img.src.endsWith('/hero.png'))}
+ click('main [data-product-open="8"]');assert(d.querySelector('#product-dialog[open]'));assert.equal(d.querySelector('#product-dialog h2').textContent,'Candy Boo');
  assert.deepEqual(errors,[]);dom.window.close();
  console.log('Passed: direct catalogue, quantity controls/persistence, hashed demo credentials, duplicate/invalid login, password and email/mobile OTP recovery/expiry, saved addresses, all 3 payment modes, money totals, save-failure recovery, order confirmation/history and bag clearing.');
 })().catch(e=>{console.error(e);process.exitCode=1});

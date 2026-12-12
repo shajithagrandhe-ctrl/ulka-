@@ -17,6 +17,13 @@
   function error(host,message){const el=host.querySelector('[data-commerce-error]');if(el){el.textContent=message;el.focus()}}
   const notice='<p class="commerce-demo">Demo only. Use sample details. Accounts, addresses and orders stay in this browser; no real payment or delivery.</p>';
   const failure='<p data-commerce-error role="alert" tabindex="-1"></p>';
+  // Public sample credentials are intentionally shown in the demo sign-in screen.
+  if(!db.users.some(u=>u.email==='demo@ulka.test')){
+    let phone='9999999999';while(db.users.some(u=>u.mobile===phone))phone=String(Number(phone)-1);
+    try{save({...db,users:[...db.users,{id:'ulka-public-demo-v1',name:'ULKA Demo',mobile:phone,location:'Visakhapatnam',email:'demo@ulka.test',salt:'ulka-public-demo-v1',passwordHash:'334d1567c900c12e9b0fdf5a486855e67e2267f9424485974838ecb950b1ca6d',addresses:[]}]})}catch{}
+  }
+  const normalizeName=value=>value.trim().replace(/\s+/g,' ').toLowerCase();
+
   function openDialog(dialog){for(const open of document.querySelectorAll('dialog[open]'))if(open!==dialog)open.close();if(!dialog.open)dialog.showModal()}
   const findUser=value=>db.users.find(u=>u.email===value.trim().toLowerCase()||u.mobile===mobile(value));
   async function passwordHash(password,salt){
@@ -30,9 +37,9 @@
     const signup=authMode==='signup';
     accountBody.innerHTML=`${pendingCheckout?'<p class="commerce-intro">Sign in to continue to delivery and payment.</p>':''}${notice}<div class="commerce-tabs" role="group" aria-label="Account options"><button type="button" data-auth-view="signin" aria-pressed="${!signup}">Sign in</button><button type="button" data-auth-view="signup" aria-pressed="${signup}">Sign up</button></div>
       <form id="account-form">${signup?`${input('name','Full name','autocomplete="name" maxlength="80"')}${input('mobile','Mobile number','type="tel" inputmode="tel" autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" title="Enter a 10-digit Indian mobile number"')}${input('location','Location / city','autocomplete="address-level2" maxlength="80"')}${input('email','Email address','type="email" autocomplete="email" maxlength="120"')}${input('password','Create password','type="password" autocomplete="new-password" minlength="8" maxlength="128"')}<p class="commerce-hint">Use at least 8 characters. Choose a password you do not use elsewhere.</p>`:
-      `<div class="commerce-tabs small-tabs" role="group" aria-label="Sign-in method"><button type="button" data-login-mode="password" aria-pressed="${loginMode==='password'}">Password</button><button type="button" data-login-mode="otp" aria-pressed="${loginMode==='otp'}">One-time code</button></div>${input('identifier','Email or mobile number','autocomplete="username" maxlength="120"')}${loginMode==='password'?input('password','Password','type="password" autocomplete="current-password" maxlength="128"'):'<p class="commerce-hint">Choose your registered email or mobile number. The demo code appears here instead of being sent.</p>'}`}
+      `<div class="commerce-tabs small-tabs" role="group" aria-label="Sign-in method"><button type="button" data-login-mode="password" aria-pressed="${loginMode==='password'}">Password</button><button type="button" data-login-mode="otp" aria-pressed="${loginMode==='otp'}">One-time code</button></div>${input('name','Full name','autocomplete="name" maxlength="80"')}${input('identifier','Email or mobile number','autocomplete="username" maxlength="120"')}${loginMode==='password'?input('password','Password','type="password" autocomplete="current-password" maxlength="128"'):'<p class="commerce-hint">Choose your registered email or mobile number. The demo code appears here instead of being sent.</p>'}`}
       ${failure}<button class="commerce-primary" type="submit">${signup?'Create demo account':loginMode==='password'?'Sign in':'Get demo OTP'}</button>
-      ${!signup&&loginMode==='password'?'<button type="button" class="commerce-link" data-login-mode="otp">Forgot password? Use an OTP</button>':''}</form>`;
+      ${!signup&&loginMode==='password'?'<button type="button" class="commerce-link" data-login-mode="otp">Forgot password? Use an OTP</button>':''}</form>${!signup?`<aside class="demo-login-details" aria-label="Demo login credentials"><h3>Try the demo account</h3><dl><dt>Name</dt><dd>${esc(db.users.find(u=>u.email==='demo@ulka.test')?.name||'ULKA Demo')}</dd><dt>Email</dt><dd>demo@ulka.test</dd><dt>Password</dt><dd><code>UlkaDemo123!</code></dd></dl><button type="button" class="commerce-secondary" data-use-demo>Use demo login</button><p>Sample account only. You can also sign up with your own demo details.</p></aside>`:''}`;
   }
   function renderProfile(){
     const u=user();if(!u){renderAuth();return}
@@ -47,6 +54,7 @@
   account.addEventListener('close',()=>{authRevision++;otp=null});
   account.addEventListener('click',event=>{
     const view=event.target.closest('[data-auth-view]'),mode=event.target.closest('[data-login-mode]');
+    if(event.target.closest('[data-use-demo]')){authMode='signin';loginMode='password';renderAuth();const form=accountBody.querySelector('#account-form');form.elements.name.value=db.users.find(u=>u.email==='demo@ulka.test')?.name||'ULKA Demo';form.elements.identifier.value='demo@ulka.test';form.elements.password.value='UlkaDemo123!';form.querySelector('[type=submit]').focus()}
     if(view){authMode=view.dataset.authView;renderAuth()}
     if(mode){authMode='signin';loginMode=mode.dataset.loginMode;renderAuth()}
     if(event.target.closest('[data-signout]')){sessionStorage.removeItem(sessionKey);session=null;address=null;pendingCheckout=false;authMode='signin';renderAuth()}
@@ -75,6 +83,7 @@
         save({...db,users:[...db.users,u]});finishLogin(u);return;
       }
       const u=findUser(data.identifier);if(!u)throw Error('No demo account found. Sign up first on this browser.');
+      if(normalizeName(data.name)!==normalizeName(u.name))throw Error('Enter the full name used when this account was created.');
       if(loginMode==='password'){
         const hash=await passwordHash(data.password,u.salt);if(request!==authRevision)return;
         if(hash!==u.passwordHash)throw Error('The password is incorrect. Try again or use an OTP.');finishLogin(u);

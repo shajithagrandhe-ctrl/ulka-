@@ -19,6 +19,7 @@
 .commerce-dialog :focus-visible,.product-quantity :focus-visible{outline:2px solid #65523e;outline-offset:3px}
 .commerce-checkbox{display:flex;gap:10px;align-items:start;font-size:14px;line-height:1.6;margin:10px 0 24px}.commerce-checkbox input{width:18px;height:18px;margin:2px 0;accent-color:var(--ink);flex:none}
 .demo-otp{padding:18px;background:#e9e3db;font-size:16px}.demo-otp strong{font-size:24px;letter-spacing:.15em}.demo-otp small{display:block;margin-top:10px;font-size:13px}
+.demo-login-details{margin-top:24px;padding:20px;border:1px solid #c6beb5}.demo-login-details h3{margin:0 0 16px;font-size:26px}.demo-login-details dl{display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px;font-size:14px;line-height:1.6}.demo-login-details dd{margin:0;overflow-wrap:anywhere}.demo-login-details code{font:inherit}.demo-login-details p{font-size:13px;line-height:1.6;color:var(--muted);margin:16px 0 0}.demo-login-details button{margin-top:12px}
 .account-details{display:grid;grid-template-columns:70px 1fr;gap:12px;font-size:14px;line-height:1.6}.account-details dd{margin:0;overflow-wrap:anywhere}.account-details dt{color:var(--muted)}
 .saved-address,.review-block{padding:18px 0;border-top:1px solid #d7d0c7;font-size:14px;line-height:1.7}.saved-address span,.review-block span{display:block}
 .order-history-row{display:flex;justify-content:space-between;width:100%;text-align:left;gap:12px;padding:18px 0;border-bottom:1px solid #d7d0c7;font-size:14px}.order-history-row small{display:block;margin-top:8px;line-height:1.6;color:var(--muted)}
