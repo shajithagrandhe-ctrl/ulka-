@@ -1,4 +1,5 @@
 .ulka-brand-intro{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;overflow:hidden;background:#000000;z-index:1000000;pointer-events:none;contain:layout paint;will-change:opacity;opacity:1}
-.ulka-brand-intro video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;border:0;outline:0;pointer-events:none;will-change:transform}
-@media(max-width:650px){.ulka-brand-intro video{object-fit:contain;object-position:50% 50%}}
+.ulka-brand-intro::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.78) 92%,#000 100%);pointer-events:none}
+.ulka-brand-intro video{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:1440px;max-height:810px;margin:auto;object-fit:cover;object-position:50% 50%;border:0;outline:0;pointer-events:none;will-change:transform;transform:translateZ(0);backface-visibility:hidden;filter:url(#ulka-intro-sharpen) grayscale(1) contrast(1.14) brightness(1.04)}
+@media(max-width:650px){.ulka-brand-intro video{max-width:none;max-height:none;object-fit:contain;object-position:50% 50%}}
 @media(prefers-reduced-motion:reduce){.ulka-brand-intro{display:none!important}}

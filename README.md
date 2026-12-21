@@ -44,3 +44,11 @@ The catalogue contains six retained demo products, four supplied products and fo
 See `PRODUCT_PREVIEW_REPORT.md`, `NAVIGATION_REPORT.md`, `ROUTING_REPORT.md` and `PRODUCT_ASSETS_REPORT.md` for implementation details, verification results and remaining visual-testing limits. Historical migration helpers and `src/preview-template.html` are retained as backups; current builds use the page/layout/shared files above.
 
 Dependency folders, generated builds, logs and offline preview exports are excluded from Git. All required source images and videos are included.
+
+## ColourWash component
+
+The project already has shadcn configuration (`components.json`), Tailwind CSS 4 via the Vite plugin, and TypeScript. UI components live in `components/ui`, with `@/components/ui` as the import alias. Tailwind is imported in `src/styles.css`; storefront overrides live in `src/redesign.css`. No setup or extra dependencies are needed.
+
+`components/ui/colour-wash.tsx` implements the supplied colour wash, rolling text, swinging photos, pointer tilt, arrows, swipes, and five-second autoplay. `src/FragranceShowcase.tsx` mounts it in the Home colour-story section with the three ULKA bottle photographs and glossy gradients from `src/storefront.js`. Product discovery actions, reduced-motion handling, focus pausing, visibility pausing, and unmount cleanup are retained. The hero video uses a separate component.
+
+`components/ui/demo.tsx` exports the standalone five-slide editorial example. Import its default export into a page to use it; its external demo images are not loaded by the storefront.

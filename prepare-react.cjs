@@ -7,7 +7,7 @@ source=source.replace('<!--PRIMARY_NAV-->',nav);
 const css=['styles','navigation','hero-navigation','hero-video','brand-intro','routing','redesign','commerce'].map(name=>'<link rel="stylesheet" href="/src/'+name+'.css">').join('');
 source=source.replace('<!--HEAD-->',css+'<script data-ulka-intro-bootstrap>\n'+fs.readFileSync('src/brand-intro-bootstrap.js','utf8')+'\n</script>');
 const catalog=fs.readFileSync('src/shared/catalog.html','utf8');
-const pages=routes.map(r=>'<template id="page-'+r.page+'">'+fs.readFileSync('src/pages/'+r.page+'.html','utf8').replace('<!--CATALOG-->',()=>catalog)+'</template>').join('');
+const pages=[...routes,{page:'product'}].map(r=>'<template id="page-'+r.page+'">'+fs.readFileSync('src/pages/'+r.page+'.html','utf8').replace('<!--CATALOG-->',()=>catalog)+'</template>').join('');
 source=source.replace('<!--PAGES-->',pages);
 const scripts=['storefront','demo-commerce','hero-video','router','brand-intro'].map(name=>'<script data-ulka-'+name+'>\n'+(name==='router'?'window.ulkaRoutes='+JSON.stringify(routes)+';\n':'')+fs.readFileSync('src/'+name+'.js','utf8')+'\n</script>').join('');
 source=source.replace('<!--SCRIPTS-->',scripts+'<script type="module" src="/src/main.tsx"></script>');

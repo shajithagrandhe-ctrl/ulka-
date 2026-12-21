@@ -23,7 +23,7 @@ export interface RippleRevealWaveProps {
 }
 
 export function RippleRevealWave({
-  color1 = "#171717", color2 = "#777777", color3 = "#d5d5d5",
+  color1 = "#000000", color2 = "#525252", color3 = "#e5e5e5",
   duration = 0.62, staggerOverlap = 0.40, ease = "sine.inOut",
   onComplete, onCovered, style, className, children,
 }: RippleRevealWaveProps) {

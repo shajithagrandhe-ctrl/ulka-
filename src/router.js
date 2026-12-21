@@ -1,11 +1,10 @@
-// History routing mounts one page fragment; shared store/dialogs stay alive.
+// History routing mounts one page fragment; shared store/dialogs/query tab stay alive.
 (() => {
   window.ulkaRouter?.dispose();
   const routes=window.ulkaRoutes;
   const main=document.getElementById('main-content');
   const standalone=Boolean(window.ulkaStandalone);
-    const clean=path=>path.replace(/\/+$/,'')||'/';
-  const gender=new Set(perfumes.map(p=>p.category));
+  const clean=path=>path.replace(/\/+$/,'')||'/';
   const collections=new Set(perfumes.map(p=>p.collection));
   const listeners=[];let currentKey=null,currentRoute=null;
   const previousRestoration=history.scrollRestoration;
@@ -14,16 +13,21 @@
   function readURL(){return standalone?new URL(location.hash.startsWith('#/')?location.hash.slice(1):'/', 'https://ulka.preview'):new URL(location.href)}
   function href(path){return standalone?'#'+path:path}
   function resolve(url){
-    const route=routes.find(r=>r.path===clean(url.pathname));
-    if(!route)return {path:clean(url.pathname),page:'not-found',label:'Page not found',title:'Page not found — ULKA',category:null,filter:'All'};
-    const category=route.category||(route.page==='collections'&&gender.has(url.searchParams.get('category'))?url.searchParams.get('category'):null);
+    const pathname=clean(url.pathname);
+    if(pathname.startsWith('/product/')){
+      const slug=pathname.slice('/product/'.length);
+      const found=perfumes.find(p=>p.slug===slug||String(p.id)===slug);
+      if(found)return {path:pathname,page:'product',productSlug:found.slug,label:found.name,title:`${found.name} — ULKA`,category:'Unisex',filter:'All'};
+    }
+    const route=routes.find(r=>r.path===pathname);
+    if(!route)return {path:pathname,page:'not-found',label:'Page not found',title:'Page not found — ULKA',category:null,filter:'All'};
+    const category=route.category||(route.page==='collections'&&url.searchParams.get('category')==='Unisex'?'Unisex':null);
     const filter=collections.has(url.searchParams.get('collection'))?url.searchParams.get('collection'):'All';
     return {...route,category,filter};
   }
   function closeMenus(){
-    document.getElementById('utility-menu').hidden=true;
-    document.getElementById('collection-popover').hidden=true;
-    document.getElementById('menu').setAttribute('aria-expanded','false');
+    const u=document.getElementById('utility-menu'),c=document.getElementById('collection-popover'),m=document.getElementById('menu');
+    if(u)u.hidden=true;if(c)c.hidden=true;if(m)m.setAttribute('aria-expanded','false');
   }
   function prepareAssets(fragment){
     fragment.querySelectorAll('img[src],video[src],[poster]').forEach(element=>{
@@ -43,22 +47,21 @@
     main.dataset.page=currentRoute.page;main.setAttribute('aria-label',currentRoute.label);
     document.body.dataset.screen=currentRoute.page==='home'?'home':currentRoute.page==='about'?'about':'shop';
     document.body.dataset.route=currentRoute.path;
-    window.ulkaPageConfig={category:currentRoute.category,fixedCategory:['men','women','unisex'].includes(currentRoute.page),featured:currentRoute.page==='home'};
-    const filters=main.querySelector('.filters');
-    if(filters&&window.ulkaPageConfig.fixedCategory){
-      const allowed=['All',...new Set(perfumes.filter(p=>p.category===currentRoute.category).map(p=>p.collection))];
-      filters.replaceChildren(...allowed.map(value=>{const button=document.createElement('button');button.dataset.filter=value;button.textContent=value;return button}));
+    window.ulkaPageConfig={category:currentRoute.category,fixedCategory:currentRoute.page==='unisex',featured:currentRoute.page==='home'};
+    if(currentRoute.page==='product'){
+      window.ulkaRenderProductPage?.(currentRoute.productSlug);
+    }else{
+      render(currentRoute.page==='home'?'All':currentRoute.filter);
     }
-    render(currentRoute.page==='home'?'All':currentRoute.filter);
     document.querySelectorAll('[data-nav-index]').forEach(a=>{
-      const activePath=currentRoute.path==='/collections'&&currentRoute.category==='Unisex'?'/unisex':currentRoute.path;
-      const active=routes[Number(a.dataset.navIndex)]?.path===activePath;
+      const targetPath=currentRoute.page==='product'?'/collections':(currentRoute.path==='/collections'&&currentRoute.category==='Unisex'?'/unisex':currentRoute.path);
+      const active=routes[Number(a.dataset.navIndex)]?.path===targetPath;
       a.classList.toggle('is-active',active);active?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
     });
     document.title=currentRoute.title;
     window.scrollTo({top:0,behavior:'instant'});
     if(!first)main.focus({preventScroll:true});
-    document.getElementById('motion').hidden=true;
+    const motionBtn=document.getElementById('motion');if(motionBtn)motionBtn.hidden=true;
     window.mountHeroVideo?.();
     window.dispatchEvent(new CustomEvent('ulka:route',{detail:{...currentRoute,animate:!first}}));
     window.dispatchEvent(new CustomEvent('ulka:screen',{detail:{name:document.body.dataset.screen,filter:currentRoute.filter}}));
@@ -72,11 +75,10 @@
     commit(url);
   }
   function filterTo(value){
-    if(value==='Men'||value==='Women'||value==='Unisex'){navigate('/'+value.toLowerCase());return}
-    const path=['men','women','unisex'].includes(currentRoute.page)?currentRoute.path:'/collections';
+    if(value==='Unisex'){navigate('/unisex');return}
+    const path=currentRoute.page==='unisex'?'/unisex':'/collections';
     const query=new URLSearchParams();
     if(value!=='All'&&collections.has(value)){
-      if(path==='/collections'&&currentRoute.category)query.set('category',currentRoute.category);
       query.set('collection',value);
     }
     navigate(path+(query.size?'?'+query.toString():''));
@@ -98,18 +100,17 @@
   if(standalone)listen(window,'hashchange',()=>commit(readURL()));
   const input=document.getElementById('fragrance-search'),results=document.getElementById('search-results');
   function search(){
-    const term=input.value.trim().toLowerCase();
+    const term=(input?.value||'').trim().toLowerCase();
     const matches=perfumes.filter(p=>[p.name,p.notes,p.description,p.category,p.collection].join(' ').toLowerCase().includes(term));
-    results.innerHTML=matches.length?matches.map(p=>`<a href="${href('/'+p.category.toLowerCase())}"><span>${p.name}<small>${p.notes||p.description}</small></span><span>${money(p.price)}</span></a>`).join(''):'<p>No matching fragrances. Try a note such as oud or magnolia.</p>';
+    if(results)results.innerHTML=matches.length?matches.map(p=>`<a href="${href('/product/'+p.slug)}"><span>${p.name}<small>${p.notes||p.description}</small></span><span>${money(p.price)} <s class="price-original">${money(p.originalPrice)}</s></span></a>`).join(''):'<p>No matching fragrances. Try Nude Vanilla, Oeno Water, or Candy Boo.</p>';
   }
-  listen(input,'input',search);
-  document.getElementById('search').onclick=()=>{search();document.getElementById('search-dialog').showModal();input.focus()};
-  document.getElementById('menu').onclick=()=>{const menu=document.getElementById('utility-menu');const open=menu.hidden;closeMenus();menu.hidden=!open;document.getElementById('menu').setAttribute('aria-expanded',String(open))};
+  if(input)listen(input,'input',search);
+  const searchBtn=document.getElementById('search');if(searchBtn)searchBtn.onclick=()=>{search();document.getElementById('search-dialog').showModal();input?.focus()};
+  const menuBtn=document.getElementById('menu');if(menuBtn)menuBtn.onclick=()=>{const menu=document.getElementById('utility-menu');const open=menu.hidden;closeMenus();menu.hidden=!open;menuBtn.setAttribute('aria-expanded',String(open))};
   listen(document,'click',event=>{if(!event.target.closest('.hero-nav'))closeMenus()});
   listen(window,'keydown',event=>{if(event.key==='Escape')closeMenus()});
   window.ulkaRouter={navigate,href,current:()=>currentRoute,dispose(){listeners.forEach(remove=>remove());window.ulkaDisposeHeroVideo?.();history.scrollRestoration=previousRestoration}};
-  // Keep the former public helper's destinations working for existing integrations.
-  window.ulkaGoTo=(name,filter='All')=>navigate(name==='home'?'/':name==='about'?'/about':filter==='Men'?'/men':filter==='Women'?'/women':filter==='Unisex'?'/unisex':filter==='All'?'/collections':'/collections?collection='+encodeURIComponent(filter));
+  window.ulkaGoTo=(name,filter='All')=>navigate(name==='home'?'/':name==='about'?'/about':filter==='Unisex'?'/unisex':filter==='All'?'/collections':'/collections?collection='+encodeURIComponent(filter));
   if(standalone)document.querySelectorAll('header a[href^="/"],footer a[href^="/"]').forEach(a=>a.setAttribute('href',href(a.getAttribute('href'))));
   commit(readURL());
 })();

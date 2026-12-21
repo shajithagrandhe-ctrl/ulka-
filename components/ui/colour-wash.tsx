@@ -38,7 +38,6 @@ export function ColourWash({ slides, interval = 5, duration = 1.1, className = "
   const card = useRef<HTMLDivElement>(null);
   const line = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
-  const [autoplayPaused,setAutoplayPaused]=useState(false);
   const alive=useRef(true);
   const releaseTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
   const manualPause=useRef(false);
@@ -214,7 +213,7 @@ export function ColourWash({ slides, interval = 5, duration = 1.1, className = "
   }, [go]);
 
   const slide = slides[index];
-  const toggleAutoplay=()=>{manualPause.current=!manualPause.current;setAutoplayPaused(manualPause.current);if(manualPause.current)state.current.timer?.pause();else if(!state.current.paused&&!document.hidden)state.current.timer?.play()};
+
   const dir = prev?.dir ?? 1;
   const ms = duration * 1000;
   const moving = (name: string, delay = 0) => (prev ? `${name} ${ms}ms ${EASE} ${delay}ms both` : undefined);
@@ -240,7 +239,7 @@ export function ColourWash({ slides, interval = 5, duration = 1.1, className = "
       aria-roledescription="carousel"
       aria-label="Fragrance colour stories"
       tabIndex={0}
-      onFocusCapture={event=>{if((event.target as Element).closest('.wash-play'))return;manualPause.current=true;state.current.timer?.pause();setAutoplayPaused(true)}}
+      onFocusCapture={() => { manualPause.current = true; state.current.timer?.pause(); }}
       className={`ulka-colour-wash relative h-svh min-h-[36rem] touch-pan-y overflow-hidden transition-[color] duration-1000 ease-[cubic-bezier(0.76,0,0.24,1)] select-none ${className}`}
       style={{ color: slide.ink ?? "#fff" }}
     >
@@ -255,8 +254,8 @@ export function ColourWash({ slides, interval = 5, duration = 1.1, className = "
       </div>
 
       {/* The photo, leaning toward the pointer. */}
-      <div className="absolute top-[54%] left-1/2 w-[52vw] -translate-x-1/2 -translate-y-1/2 sm:top-1/2 sm:-translate-y-[54%] [perspective:1200px] sm:w-[clamp(220px,25vw,380px)]">
-        <div ref={card} className="relative aspect-[4/5] [transform-style:preserve-3d]">
+      <div className="wash-photo absolute top-[54%] left-1/2 w-[52vw] -translate-x-1/2 -translate-y-1/2 sm:top-1/2 sm:-translate-y-[54%] [perspective:1200px] sm:w-[clamp(220px,25vw,380px)]">
+        <div ref={card} onClick={() => onSelect?.(slide)} className={`relative aspect-[4/5] [transform-style:preserve-3d] ${onSelect ? "cursor-pointer" : ""}`}>
           {prev && prev.index !== index && photo(prev.index, true)}
           {photo(index, false)}
         </div>
@@ -271,10 +270,9 @@ export function ColourWash({ slides, interval = 5, duration = 1.1, className = "
             <Swap index={index} prev={prev} delay={90} className="mt-1 text-[16px] leading-[22px]">
               {(i) => slides[i].caption ?? ""}
             </Swap>
-            {onSelect&&<button type="button" className="wash-discover pointer-events-auto" onClick={()=>{manualPause.current=true;state.current.timer?.pause();setAutoplayPaused(true);onSelect(slide)}}>Discover fragrance</button>}
+            {onSelect&&<button type="button" className="wash-discover pointer-events-auto" onClick={()=>{manualPause.current=true;state.current.timer?.pause();onSelect(slide)}}>Discover fragrance</button>}
           </div>
           <div className="pointer-events-auto flex items-center gap-3">
-            <button type="button" className="wash-play" onClick={toggleAutoplay} aria-label={autoplayPaused?"Play fragrance slideshow":"Pause fragrance slideshow"}>{autoplayPaused?"Play":"Pause"}</button>
             {[-1, 1].map((d) => (
               <button
                 key={d}

@@ -1,76 +1,356 @@
+const perfumes=[
+ {
+  id:1,
+  slug:'nude-vanilla',
+  name:'Nude Vanilla',
+  category:'Unisex',
+  collection:'Warm',
+  price:1499,
+  originalPrice:1899,
+  sizes:[50],
+  concentration:'Extrait de Parfum',
+  volumeLabel:'50 ml · 1.7 fl.oz',
+  notes:'Creamy vanilla, subtle florals, warm musk',
+  description:'A warm, sophisticated fragrance that blends creamy vanilla with subtle florals and a hint of musk, creating a long-lasting, signature scent.',
+  detailedDescription:'A warm, sophisticated fragrance that blends creamy vanilla with subtle florals and a hint of musk, creating a long-lasting, signature scent. Presented in 50 ml cut crystal glass paired with the textured ULKA embossed box.',
+  image:'/products/nude-vanilla-bottle.jpg',
+  boxImage:'/products/nude-vanilla-box.jpg',
+  imageAlt:'ULKA Nude Vanilla 50 ml Extrait de Parfum bottle',
+  boxImageAlt:'ULKA Nude Vanilla 50 ml presentation box',
+  imageWidth:1024,
+  imageHeight:1280,
+  source:'supplied'
+ },
+ {
+  id:2,
+  slug:'oeno-water',
+  name:'Oeno Water',
+  category:'Unisex',
+  collection:'Fresh',
+  price:1499,
+  originalPrice:1899,
+  sizes:[50],
+  concentration:'Extrait de Parfum',
+  volumeLabel:'50 ml · 1.7 fl.oz',
+  notes:'Cool aquatic accord, airy cedar, clean musk',
+  description:'A clean, cool and composed fragrance — fresh, airy and effortless, made for every day and every room you walk into.',
+  detailedDescription:'A clean, cool and composed fragrance — fresh, airy and effortless, made for every day and every room you walk into. Presented in 50 ml cut crystal glass paired with the sky-blue ULKA embossed box.',
+  image:'/products/oeno-water-bottle.jpg',
+  boxImage:'/products/oeno-water-box.jpg',
+  imageAlt:'ULKA Oeno Water 50 ml Extrait de Parfum bottle',
+  boxImageAlt:'ULKA Oeno Water 50 ml presentation box',
+  imageWidth:1024,
+  imageHeight:1280,
+  source:'supplied'
+ },
+ {
+  id:3,
+  slug:'candy-boo',
+  name:'Candy Boo',
+  category:'Unisex',
+  collection:'Playful',
+  price:1499,
+  originalPrice:1899,
+  sizes:[50],
+  concentration:'Extrait de Parfum',
+  volumeLabel:'50 ml · 1.7 fl.oz',
+  notes:'Playful berry accord, velvet petals, sweet amber',
+  description:'A sweet, playful and bold fragrance with a confident personality — made to be noticed and remembered.',
+  detailedDescription:'A sweet, playful and bold fragrance with a confident personality — made to be noticed and remembered. Presented in 50 ml cut crystal glass paired with the mauve-plum ULKA embossed box.',
+  image:'/products/candy-boo-bottle.jpg',
+  boxImage:'/products/candy-boo-box.jpg',
+  imageAlt:'ULKA Candy Boo 50 ml Extrait de Parfum bottle',
+  boxImageAlt:'ULKA Candy Boo 50 ml presentation box',
+  imageWidth:1024,
+  imageHeight:1280,
+  source:'supplied'
+ }
+];
 
-const perfumes=[{id:1,name:'Noir Essence',category:'Men',collection:'Oud',price:1499,notes:'Bergamot, smoky oud, amber',description:'Dark woods softened by warm amber.'},{id:2,name:'Velvet Bloom',category:'Women',collection:'Celestial',price:1799,notes:'Magnolia, jasmine, white musk',description:'A soft floral with a luminous finish.'},{id:3,name:'Celestial Veil',category:'Unisex',collection:'Celestial',price:1599,notes:'Iris, silver woods, musk',description:'Airy iris and a quiet woody warmth.'},{id:4,name:'Midnight Oud',category:'Men',collection:'Oud',price:1999,notes:'Oud, black pepper, sandalwood',description:'A rich, spiced expression of oud.'},{id:5,name:'Luna Petal',category:'Women',collection:'Celestial',price:1399,notes:'Pear, peony, soft musk',description:'Fresh petals with a delicate trail.'},{id:6,name:'Oud Reverie',category:'Unisex',collection:'Oud',price:1899,notes:'Saffron, oud, cedarwood',description:'Golden spice meets deep cedarwood.'}];
-// Supplied labels/specifications; prices and categorisation are authorised demo values.
-perfumes.push(...[{"id":7,"name":"Oeno Water","category":"Men","collection":"Celestial","price":1499,"notes":"","description":"Clear glass, cool silver and an assured presence.","detailedDescription":"Oeno Water brings a composed visual identity to ULKA. A sculpted clear-glass bottle, polished silver cap and restrained lettering create a presentation defined by precision and quiet confidence.","source":"supplied","demoBusinessData":true,"image":"/products/oeno-water.jpg","imageAlt":"ULKA Oeno Water perfume bottle","imageWidth":1024,"imageHeight":1280,"sizes":[100],"concentration":"Eau de Parfum","fragranceFamily":null,"topNotes":null,"heartNotes":null,"baseNotes":null},{"id":8,"name":"Candy Boo","category":"Women","collection":"Celestial","price":1799,"notes":"","description":"A playful name, presented with considered elegance.","detailedDescription":"Candy Boo pairs its expressive name with a beautifully restrained presentation. Muted mauve packaging, fine borders and spacious ULKA lettering give this 100 ml edition a distinctive place in the collection.","source":"supplied","demoBusinessData":true,"image":"/products/candy-boo.jpg","imageAlt":"ULKA Candy Boo packaging","imageWidth":1024,"imageHeight":1280,"sizes":[100],"concentration":"Eau de Parfum","fragranceFamily":null,"topNotes":null,"heartNotes":null,"baseNotes":null},{"id":9,"name":"Classico","category":"Unisex","collection":"Celestial","price":1599,"notes":"","description":"Rose-toned colour framed by crisp glass and polished silver.","detailedDescription":"Classico expresses ULKA through proportion and detail. Its substantial clear-glass silhouette frames a rose-toned liquid beneath a polished silver cap, with a spare label that lets the presentation speak for itself.","source":"supplied","demoBusinessData":true,"image":"/products/classico.jpg","imageAlt":"ULKA Classico perfume bottle","imageWidth":1028,"imageHeight":1280,"sizes":[100],"concentration":"Extrait de Parfum","fragranceFamily":null,"topNotes":null,"heartNotes":null,"baseNotes":null},{"id":10,"name":"Nude Vanilla","category":"Unisex","collection":"Celestial","price":1899,"notes":"","description":"Pale colour and clear glass, composed with understated elegance.","detailedDescription":"Nude Vanilla presents a study in restraint: a pale-toned liquid, defined glass edges and a reflective silver cap. The uncluttered ULKA signature completes a considered object for a personal fragrance collection.","source":"supplied","demoBusinessData":true,"image":"/products/nude-vanilla.jpg","imageAlt":"ULKA Nude Vanilla perfume bottle","imageWidth":1026,"imageHeight":1280,"sizes":[100],"concentration":"Eau de Parfum","fragranceFamily":null,"topNotes":null,"heartNotes":null,"baseNotes":null}]);
-
-// Additional bottle studies are demo concepts, separate from supplied ULKA records.
-perfumes.push(...[{"id": 11, "name": "Rose Atelier", "category": "Women", "collection": "Celestial", "price": 1799, "notes": "Rose, pink pepper, soft musk", "description": "A rose-coloured study in soft light and sculpted glass.", "detailedDescription": "Satin rose glass and a champagne-toned cap give Rose Atelier its warm, sculptural presence. The proposed fragrance direction pairs rose and pink pepper with soft musk. Bottle design, scent notes, size and price are demo concepts for review.", "image": "/products/rose-atelier.png", "source": "concept", "demoBusinessData": true, "sizes": [100], "imageAlt": "Generated ULKA Rose Atelier bottle concept", "imageWidth": 1122, "imageHeight": 1402, "concentration": "Demo bottle concept"}, {"id": 12, "name": "Emerald Dusk", "category": "Unisex", "collection": "Oud", "price": 1899, "notes": "Cedar, vetiver, moss", "description": "Forest-green glass with a quiet, golden finish.", "detailedDescription": "Emerald Dusk explores deep forest-green glass, rounded shoulders and a warm metallic cap. Its proposed scent direction brings together cedar, vetiver and moss. Bottle design, scent notes, size and price are demo concepts for review.", "image": "/products/emerald-dusk.png", "source": "concept", "demoBusinessData": true, "sizes": [100], "imageAlt": "Generated ULKA Emerald Dusk bottle concept", "imageWidth": 1122, "imageHeight": 1402, "concentration": "Demo bottle concept"}, {"id": 13, "name": "Blue Nocturne", "category": "Men", "collection": "Celestial", "price": 1999, "notes": "Bergamot, iris, sandalwood", "description": "Ink-blue glass meets the clean precision of polished silver.", "detailedDescription": "An ink-blue silhouette and sculpted silver cap define Blue Nocturne. The proposed scent direction moves from bergamot to iris and sandalwood. Bottle design, scent notes, size and price are demo concepts for review.", "image": "/products/blue-nocturne.png", "source": "concept", "demoBusinessData": true, "sizes": [100], "imageAlt": "Generated ULKA Blue Nocturne bottle concept", "imageWidth": 1122, "imageHeight": 1402, "concentration": "Demo bottle concept"}, {"id": 14, "name": "Amber Form", "category": "Unisex", "collection": "Oud", "price": 1699, "notes": "Amber, saffron, cedar", "description": "Golden amber held in clear glass beneath an ivory cap.", "detailedDescription": "Amber Form contrasts substantial clear glass and warm amber colour with a smooth ivory cap. The proposed scent direction combines amber, saffron and cedar. Bottle design, scent notes, size and price are demo concepts for review.", "image": "/products/amber-form.png", "source": "concept", "demoBusinessData": true, "sizes": [100], "imageAlt": "Generated ULKA Amber Form bottle concept", "imageWidth": 1122, "imageHeight": 1402, "concentration": "Demo bottle concept"}]);
-const candyBoo=perfumes.find(p=>p.id===8);
-Object.assign(candyBoo,{
- displayImage:'/products/candy-boo-bottle.png',
- displayImageAlt:'Generated ULKA Candy Boo bottle concept in lavender glass with a silver cap',
- displayDescription:'Lavender glass and polished silver, with Candy Boo’s playful signature.',
- displayDetailedDescription:'A photorealistic bottle concept inspired by the supplied Candy Boo packaging and the ULKA bottle family. Pale lavender liquid, a mauve label and a polished silver cap translate the original presentation into glass. The bottle design is a generated concept for review.',
-});
-
-// Approved catalogue expansion. Supplied product identities and photos are retained.
-perfumes.push(...[{"id": 15, "name": "Saffron Dune", "category": "Unisex", "collection": "Oud", "price": 1899, "notes": "Saffron, amber, sandalwood", "description": "Golden amber glass, with a character all its own.", "detailedDescription": "Saffron Dune explores sculptural golden amber trapezoidal glass flask with a brushed champagne-gold wide low cap. Its proposed fragrance direction combines saffron, amber, sandalwood. This ULKA edition is a demo design concept; fragrance notes, volume and price are illustrative and require confirmation.", "source": "concept", "demoBusinessData": true, "image": "/products/saffron-dune.jpg", "imageAlt": "ULKA Saffron Dune perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "sizes": [100], "concentration": "Eau de Parfum — demo concept"}, {"id": 16, "name": "Citrus Muse", "category": "Unisex", "collection": "Celestial", "price": 1499, "notes": "Bergamot, neroli, white musk", "description": "Lime green glass, with a character all its own.", "detailedDescription": "Citrus Muse explores clear pale lime-green cylindrical bottle with a broad silver disc cap and narrow metallic neck. Its proposed fragrance direction combines bergamot, neroli, white musk. This ULKA edition is a demo design concept; fragrance notes, volume and price are illustrative and require confirmation.", "source": "concept", "demoBusinessData": true, "image": "/products/citrus-muse.jpg", "imageAlt": "ULKA Citrus Muse perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "sizes": [100], "concentration": "Eau de Parfum — demo concept"}, {"id": 17, "name": "Rose Eclipse", "category": "Women", "collection": "Celestial", "price": 1799, "notes": "Rose, pink pepper, musk", "description": "Burgundy rose glass, with a character all its own.", "detailedDescription": "Rose Eclipse explores deep burgundy round ribbed glass perfume bottle with a polished rose-gold sculptural cap. Its proposed fragrance direction combines rose, pink pepper, musk. This ULKA edition is a demo design concept; fragrance notes, volume and price are illustrative and require confirmation.", "source": "concept", "demoBusinessData": true, "image": "/products/rose-eclipse.jpg", "imageAlt": "ULKA Rose Eclipse perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "sizes": [100], "concentration": "Eau de Parfum — demo concept"}, {"id": 18, "name": "Azure Coast", "category": "Men", "collection": "Celestial", "price": 1699, "notes": "Sea salt, bergamot, cedar", "description": "Aquamarine glass, with a character all its own.", "detailedDescription": "Azure Coast explores clear aquamarine wide rectangular bottle with horizontal ridges and a flat polished silver rectangular cap. Its proposed fragrance direction combines sea salt, bergamot, cedar. This ULKA edition is a demo design concept; fragrance notes, volume and price are illustrative and require confirmation.", "source": "concept", "demoBusinessData": true, "image": "/products/azure-coast.jpg", "imageAlt": "ULKA Azure Coast perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "sizes": [100], "concentration": "Eau de Parfum — demo concept"}, {"id": 19, "name": "Pearl Iris", "category": "Women", "collection": "Celestial", "price": 1799, "notes": "Iris, violet, soft woods", "description": "Ivory pearl glass, with a character all its own.", "detailedDescription": "Pearl Iris explores luminous opalescent white smooth oval bottle with a silver collar and a pearl white cap. Its proposed fragrance direction combines iris, violet, soft woods. This ULKA edition is a demo design concept; fragrance notes, volume and price are illustrative and require confirmation.", "source": "concept", "demoBusinessData": true, "image": "/products/pearl-iris.jpg", "imageAlt": "ULKA Pearl Iris perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "sizes": [100], "concentration": "Eau de Parfum — demo concept"}, {"id": 20, "name": "Obsidian", "category": "Men", "collection": "Oud", "price": 1999, "notes": "Black pepper, oud, vetiver", "description": "Obsidian black glass, with a character all its own.", "detailedDescription": "Obsidian explores black translucent octagonal glass perfume bottle with a tall architectural matte black cap and subtle silver collar. Its proposed fragrance direction combines black pepper, oud, vetiver. This ULKA edition is a demo design concept; fragrance notes, volume and price are illustrative and require confirmation.", "source": "concept", "demoBusinessData": true, "image": "/products/obsidian.jpg", "imageAlt": "ULKA Obsidian perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "sizes": [100], "concentration": "Eau de Parfum — demo concept"}, {"id": 21, "name": "Honey Ember", "category": "Unisex", "collection": "Oud", "price": 1899, "notes": "Amber, tonka, cedar", "description": "Honey amber glass, with a character all its own.", "detailedDescription": "Honey Ember explores honey-coloured round low glass perfume bottle with a broad clear faceted base and a warm bronze domed cap. Its proposed fragrance direction combines amber, tonka, cedar. This ULKA edition is a demo design concept; fragrance notes, volume and price are illustrative and require confirmation.", "source": "concept", "demoBusinessData": true, "image": "/products/honey-ember.jpg", "imageAlt": "ULKA Honey Ember perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "sizes": [100], "concentration": "Eau de Parfum — demo concept"}, {"id": 22, "name": "Jardin Vert", "category": "Women", "collection": "Celestial", "price": 1699, "notes": "Green tea, fig leaf, musk", "description": "Forest green glass, with a character all its own.", "detailedDescription": "Jardin Vert explores forest-green fluted oval bottle with a narrow silver neck and a small ivory tapered cap. Its proposed fragrance direction combines green tea, fig leaf, musk. This ULKA edition is a demo design concept; fragrance notes, volume and price are illustrative and require confirmation.", "source": "concept", "demoBusinessData": true, "image": "/products/jardin-vert.jpg", "imageAlt": "ULKA Jardin Vert perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "sizes": [100], "concentration": "Eau de Parfum — demo concept"}, {"id": 23, "name": "Scarlet Silk", "category": "Women", "collection": "Celestial", "price": 1799, "notes": "Cherry blossom, rose, sandalwood", "description": "Scarlet red glass, with a character all its own.", "detailedDescription": "Scarlet Silk explores clear cherry-red triangular glass bottle with softly rounded corners and an elegant black spherical cap. Its proposed fragrance direction combines cherry blossom, rose, sandalwood. This ULKA edition is a demo design concept; fragrance notes, volume and price are illustrative and require confirmation.", "source": "concept", "demoBusinessData": true, "image": "/products/scarlet-silk.jpg", "imageAlt": "ULKA Scarlet Silk perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "sizes": [100], "concentration": "Eau de Parfum — demo concept"}, {"id": 24, "name": "Violet Hour", "category": "Unisex", "collection": "Celestial", "price": 1899, "notes": "Violet, iris, amber", "description": "Amethyst purple glass, with a character all its own.", "detailedDescription": "Violet Hour explores deep amethyst squat cubic bottle with thick beveled glass edges and a polished silver stepped cap. Its proposed fragrance direction combines violet, iris, amber. This ULKA edition is a demo design concept; fragrance notes, volume and price are illustrative and require confirmation.", "source": "concept", "demoBusinessData": true, "image": "/products/violet-hour.jpg", "imageAlt": "ULKA Violet Hour perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "sizes": [100], "concentration": "Eau de Parfum — demo concept"}, {"id": 25, "name": "Copper Rain", "category": "Men", "collection": "Oud", "price": 1799, "notes": "Cardamom, cedar, vetiver", "description": "Smoky copper glass, with a character all its own.", "detailedDescription": "Copper Rain explores smoky copper tall cylindrical glass bottle with subtle vertical fluting and a matte charcoal low cap. Its proposed fragrance direction combines cardamom, cedar, vetiver. This ULKA edition is a demo design concept; fragrance notes, volume and price are illustrative and require confirmation.", "source": "concept", "demoBusinessData": true, "image": "/products/copper-rain.jpg", "imageAlt": "ULKA Copper Rain perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "sizes": [100], "concentration": "Eau de Parfum — demo concept"}, {"id": 26, "name": "Pure Neroli", "category": "Unisex", "collection": "Celestial", "price": 1499, "notes": "Neroli, orange blossom, musk", "description": "Frosted white glass, with a character all its own.", "detailedDescription": "Pure Neroli explores frosted milky white flattened circular bottle with a narrow warm gold collar and an ivory cube cap. Its proposed fragrance direction combines neroli, orange blossom, musk. This ULKA edition is a demo design concept; fragrance notes, volume and price are illustrative and require confirmation.", "source": "concept", "demoBusinessData": true, "image": "/products/pure-neroli.jpg", "imageAlt": "ULKA Pure Neroli perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "sizes": [100], "concentration": "Eau de Parfum — demo concept"}, {"id": 27, "name": "Blush Suede", "category": "Women", "collection": "Celestial", "price": 1699, "notes": "Peony, suede accord, vanilla", "description": "Peach pink glass, with a character all its own.", "detailedDescription": "Blush Suede explores delicate peach-pink wide low rectangular glass bottle with a rose-gold collar and a smooth curved ivory cap. Its proposed fragrance direction combines peony, suede accord, vanilla. This ULKA edition is a demo design concept; fragrance notes, volume and price are illustrative and require confirmation.", "source": "concept", "demoBusinessData": true, "image": "/products/blush-suede.jpg", "imageAlt": "ULKA Blush Suede perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "sizes": [100], "concentration": "Eau de Parfum — demo concept"}, {"id": 28, "name": "Atlas Cedar", "category": "Men", "collection": "Oud", "price": 1899, "notes": "Cedar, cardamom, amber", "description": "Deep cedar brown glass, with a character all its own.", "detailedDescription": "Atlas Cedar explores translucent deep brown tall arched rectangular bottle with beveled edges and a low brushed gold cap. Its proposed fragrance direction combines cedar, cardamom, amber. This ULKA edition is a demo design concept; fragrance notes, volume and price are illustrative and require confirmation.", "source": "concept", "demoBusinessData": true, "image": "/products/atlas-cedar.jpg", "imageAlt": "ULKA Atlas Cedar perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "sizes": [100], "concentration": "Eau de Parfum — demo concept"}, {"id": 29, "name": "Silver Tide", "category": "Men", "collection": "Celestial", "price": 1599, "notes": "Marine accord, sage, white woods", "description": "Glacial blue glass, with a character all its own.", "detailedDescription": "Silver Tide explores pale glacial blue faceted glass cube bottle with a large polished chrome cylindrical cap. Its proposed fragrance direction combines marine accord, sage, white woods. This ULKA edition is a demo design concept; fragrance notes, volume and price are illustrative and require confirmation.", "source": "concept", "demoBusinessData": true, "image": "/products/silver-tide.jpg", "imageAlt": "ULKA Silver Tide perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "sizes": [100], "concentration": "Eau de Parfum — demo concept"}, {"id": 30, "name": "Golden Ritual", "category": "Unisex", "collection": "Oud", "price": 1999, "notes": "Saffron, incense accord, sandalwood", "description": "Pale gold glass, with a character all its own.", "detailedDescription": "Golden Ritual explores warm pale gold rectangular glass bottle with an asymmetrical sculpted shoulder and a compact matte black rectangular cap. Its proposed fragrance direction combines saffron, incense accord, sandalwood. This ULKA edition is a demo design concept; fragrance notes, volume and price are illustrative and require confirmation.", "source": "concept", "demoBusinessData": true, "image": "/products/golden-ritual.jpg", "imageAlt": "ULKA Golden Ritual perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "sizes": [100], "concentration": "Eau de Parfum — demo concept"}]);
-const bottleUpdates={"1": {"image": "/products/noir-essence.jpg", "imageAlt": "ULKA Noir Essence perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "source": "concept", "demoBusinessData": true}, "2": {"image": "/products/velvet-bloom.jpg", "imageAlt": "ULKA Velvet Bloom perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "source": "concept", "demoBusinessData": true}, "3": {"image": "/products/celestial-veil.jpg", "imageAlt": "ULKA Celestial Veil perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "source": "concept", "demoBusinessData": true}, "4": {"image": "/products/midnight-oud.jpg", "imageAlt": "ULKA Midnight Oud perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "source": "concept", "demoBusinessData": true}, "5": {"image": "/products/luna-petal.jpg", "imageAlt": "ULKA Luna Petal perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "source": "concept", "demoBusinessData": true}, "6": {"image": "/products/oud-reverie.jpg", "imageAlt": "ULKA Oud Reverie perfume bottle concept", "imageWidth": 1122, "imageHeight": 1402, "source": "concept", "demoBusinessData": true}};
-for(const [id,values] of Object.entries(bottleUpdates))Object.assign(perfumes.find(p=>p.id===Number(id)),values);
 window.ulkaProducts=perfumes;
-window.ulkaShowcaseSlides=[{"productId": 15, "src": "/campaign/saffron-dune-story.jpg", "alt": "ULKA Saffron Dune perfume in an ingredient-inspired still life", "word": "Saffron", "title": "Saffron Dune", "caption": "Saffron, amber, sandalwood", "colour": "linear-gradient(135deg,#c7975b,#e7c69b)", "ink": "#382719"}, {"productId": 16, "src": "/campaign/citrus-muse-story.jpg", "alt": "ULKA Citrus Muse perfume in an ingredient-inspired still life", "word": "Citrus", "title": "Citrus Muse", "caption": "Bergamot, neroli, white musk", "colour": "linear-gradient(135deg,#d9e89b,#a7bd51)", "ink": "#203018"}, {"productId": 17, "src": "/campaign/rose-eclipse-story.jpg", "alt": "ULKA Rose Eclipse perfume in an ingredient-inspired still life", "word": "Rose", "title": "Rose Eclipse", "caption": "Rose, pink pepper, musk", "colour": "linear-gradient(135deg,#ce8290,#f2cfcb)", "ink": "#461823"}, {"productId": 18, "src": "/campaign/azure-coast-story.jpg", "alt": "ULKA Azure Coast perfume in an ingredient-inspired still life", "word": "Azure", "title": "Azure Coast", "caption": "Sea salt, bergamot, cedar", "colour": "linear-gradient(135deg,#10434d,#24626d)", "ink": "#f4f7f7"}, {"productId": 19, "src": "/campaign/pearl-iris-story.jpg", "alt": "ULKA Pearl Iris perfume in an ingredient-inspired still life", "word": "Iris", "title": "Pearl Iris", "caption": "Iris, violet, soft woods", "colour": "linear-gradient(135deg,#e5e0ed,#f7f2ea)", "ink": "#39313c"}, {"productId": 20, "src": "/campaign/obsidian-story.jpg", "alt": "ULKA Obsidian perfume in an ingredient-inspired still life", "word": "Noir", "title": "Obsidian", "caption": "Black pepper, oud, vetiver", "colour": "linear-gradient(135deg,#1c1c1f,#3d3b38)", "ink": "#f6eee8"}, {"productId": 21, "src": "/campaign/honey-ember-story.jpg", "alt": "ULKA Honey Ember perfume in an ingredient-inspired still life", "word": "Ember", "title": "Honey Ember", "caption": "Amber, tonka, cedar", "colour": "linear-gradient(135deg,#bd8448,#e2ba77)", "ink": "#302112"}, {"productId": 22, "src": "/campaign/jardin-vert-story.jpg", "alt": "ULKA Jardin Vert perfume in an ingredient-inspired still life", "word": "Jardin", "title": "Jardin Vert", "caption": "Green tea, fig leaf, musk", "colour": "linear-gradient(135deg,#153d31,#35644e)", "ink": "#f5f4e8"}];
-const money=n=>'₹'+n.toLocaleString('en-IN');let cart=[],current='All',toastTimer;const liked=new Set();const selectedSizes=new Map();const $=s=>document.querySelector(s);
-function productPrice(p,size){return !Array.isArray(p.sizes)&&size==='100'?Math.min(2000,p.price+200):p.price}
-function productCard(p,index=0){
- const image=p.displayImage||p.image||'/hero.png',photo=window.ulkaAssets?.[image]||image;
- return `<article class="product" data-product-id="${p.id}" data-source="${p.source||'demo'}" style="--reveal-delay:${(index%4)*55}ms"><div class="product-photo"><button class="product-preview" data-product-open="${p.id}" aria-label="View ${p.name}"><img src="${photo}" alt="${p.displayImageAlt||p.imageAlt||'ULKA '+p.name+' bottle'}" width="${p.imageWidth||1122}" height="${p.imageHeight||1402}" loading="lazy" decoding="async"></button><button class="heart" data-like="${p.id}" aria-label="Save ${p.name}" aria-pressed="${liked.has(p.id)}">${liked.has(p.id)?'♥':'♡'}</button></div><div class="product-info"><h3><button class="product-name" data-product-open="${p.id}">${p.name}</button></h3><span class="price">${money(p.price)}</span></div></article>`;
+window.ulkaHeroSlides=perfumes.map(p=>({
+ productId:p.id,
+ slug:p.slug,
+ src:p.image,
+ alt:p.imageAlt,
+ title:p.name,
+ caption:`${p.volumeLabel} · ${p.concentration} · ₹1,499`,
+ tags:['Unisex','50 ml','Extrait']
+}));
+window.ulkaShowcaseSlides=[
+ {productId:1,src:'/products/nude-vanilla-bottle.jpg',alt:'ULKA Nude Vanilla 50 ml Extrait de Parfum bottle',word:'Vanilla',title:'Nude Vanilla',caption:'50 ml Extrait de Parfum · Warm & creamy',colour:'radial-gradient(ellipse at 28% 14%,#fff5de 0%,transparent 48%),linear-gradient(125deg,#7b5835 0%,#d7b98c 30%,#f5e5c8 48%,#b78b53 68%,#725033 100%)',ink:'#241b20'},
+ {productId:2,src:'/products/oeno-water-bottle.jpg',alt:'ULKA Oeno Water 50 ml Extrait de Parfum bottle',word:'Water',title:'Oeno Water',caption:'50 ml Extrait de Parfum · Clean & cool',colour:'radial-gradient(ellipse at 28% 14%,#effdff 0%,transparent 48%),linear-gradient(125deg,#426f82 0%,#a8d4e3 30%,#e2f5fc 48%,#76aabd 68%,#345f75 100%)',ink:'#241b20'},
+ {productId:3,src:'/products/candy-boo-bottle.jpg',alt:'ULKA Candy Boo 50 ml Extrait de Parfum bottle',word:'Candy',title:'Candy Boo',caption:'50 ml Extrait de Parfum · Sweet & bold',colour:'radial-gradient(ellipse at 28% 14%,#fff0f7 0%,transparent 48%),linear-gradient(125deg,#87566f 0%,#dca7c2 30%,#fce1ed 48%,#bb7b9d 68%,#76435f 100%)',ink:'#241b20'}
+];
+
+const REVIEWS_KEY='ulka.demo.reviews.v1';
+const money=n=>'₹'+n.toLocaleString('en-IN');
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const asset=path=>window.ulkaAssets?.[path]||path;
+let cart=[],current='All',toastTimer;
+const liked=new Set();
+const selectedSizes=new Map();
+const $=s=>document.querySelector(s);
+
+function readReviews(){
+ try{const list=JSON.parse(localStorage.getItem(REVIEWS_KEY));return Array.isArray(list)?list:[]}catch{return []}
 }
+function saveReviews(list){
+ try{localStorage.setItem(REVIEWS_KEY,JSON.stringify(list));return true}catch{return false}
+}
+
+function productPrice(p){return p.price}
+function priceMarkup(p){
+ return `<span class="price-row"><s class="price-original">${money(p.originalPrice||1899)}</s> <strong class="price-current">${money(p.price)}</strong></span>`;
+}
+function productCard(p,index=0){
+ const photo=asset(p.image);
+ return `<article class="product" data-product-id="${p.id}" data-slug="${p.slug}" data-source="${p.source||'supplied'}" style="--reveal-delay:${(index%3)*55}ms">
+  <div class="product-photo">
+   <span class="product-badge">Save ₹${(p.originalPrice||1899)-p.price}</span>
+   <button class="product-preview" data-product-open="${p.id}" aria-label="View ${esc(p.name)}"><img src="${photo}" alt="${esc(p.imageAlt)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async"></button>
+   <button class="heart" data-like="${p.id}" aria-label="Save ${esc(p.name)}" aria-pressed="${liked.has(p.id)}">${liked.has(p.id)?'♥':'♡'}</button>
+  </div>
+  <div class="product-info">
+   <h3><button class="product-name" data-product-open="${p.id}">${esc(p.name)}</button></h3>
+   <span class="price">${priceMarkup(p)}</span>
+  </div>
+  <p class="product-meta-line">${esc(p.category)} · ${esc(p.volumeLabel)} · ${esc(p.concentration)}</p>
+  <select hidden aria-hidden="true" data-size="${p.id}"><option value="50" selected>50 ml</option></select>
+  <div class="product-card-actions">
+   <button type="button" class="add" data-add="${p.id}">Add to bag</button>
+   <button type="button" class="buy-now" data-buy-now="${p.id}">Buy now</button>
+  </div>
+ </article>`;
+}
+
 function render(filter='All'){
  const target=$('#products');if(!target)return;current=filter;
  const config=window.ulkaPageConfig||{};
  let items=perfumes.filter(p=>!config.category||p.category===config.category).filter(p=>filter==='All'||p.category===filter||p.collection===filter);
- if(config.featured)items=[...items.filter(p=>p.source==='supplied'),...items.filter(p=>p.source!=='supplied')].slice(0,3);
- const title=$('#collection-title');if(title)title.textContent=config.featured?'Featured fragrances':config.category?config.category+(config.category==='Unisex'?' collection':'’s collection'):filter==='All'?'The fragrance collection':filter+' collection';
- const selected=filter==='All'&&config.category&&!config.fixedCategory?config.category:filter;
- document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===selected)));
- const count=$('#collection-count');if(count)count.textContent=items.length+' fragrances';
- target.innerHTML=items.length?items.map(productCard).join(''):'<p class="empty-collection">No fragrances match this filter. Choose All to explore this collection.</p>';
+ const title=$('#collection-title');
+ if(title){
+  title.textContent=config.featured?'The Unisex Collection':config.category?'Unisex Extrait de Parfum':filter==='All'?'The Unisex Collection':filter+' fragrances';
+ }
+ document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
+ const count=$('#collection-count');if(count)count.textContent=`${items.length} unisex ${items.length===1?'fragrance':'fragrances'}`;
+ target.innerHTML=items.length?items.map(productCard).join(''):'<p class="empty-collection">No fragrances match this filter. Choose All to view all three unisex launches.</p>';
+ updateAddButtons();
 }
-function openProduct(id){
- const p=perfumes.find(p=>p.id===id);if(!p)return;
- const dialog=$('#product-dialog'),photo=p.displayImage||p.image||'/hero.png';
- const size=selectedSizes.get(p.id)||(p.sizes?'100':'50');
- const sizes=(p.sizes||[50,100]).map(n=>`<option value="${n}"${String(n)===size?' selected':''}>${n} ml</option>`).join('');
- const concept=p.source==='concept'||p.displayImage;
- $('#product-detail-content').innerHTML=`<div class="product-detail-grid" data-product-id="${p.id}"><div class="product-detail-photo"><img src="${window.ulkaAssets?.[photo]||photo}" alt="${p.displayImageAlt||p.imageAlt||'ULKA '+p.name+' demo bottle'}"></div><div class="product-detail-copy"><h2 id="product-dialog-title">${p.name}</h2><p class="detail-price">${money(productPrice(p,size))}</p>${p.sizes?`<p class="detail-spec">${p.sizes.join(' / ')} ml · ${p.concentration}</p>`:''}<p>${p.displayDetailedDescription||p.detailedDescription||p.description}</p>${p.notes?`<p><strong>${p.source==='supplied'?'Fragrance notes':'Demo scent notes'}</strong><br>${p.notes}</p>`:''}<label for="detail-size">Choose size</label><select id="detail-size" data-size="${p.id}">${sizes}</select><label class="quantity-label" for="detail-quantity">Quantity</label><div class="product-quantity"><button type="button" data-product-qty="-1" aria-label="Decrease product quantity">−</button><input id="detail-quantity" type="number" value="1" min="1" max="99" step="1" inputmode="numeric" aria-label="Product quantity"><button type="button" data-product-qty="1" aria-label="Increase product quantity">+</button></div><button class="add" data-add="${p.id}">Add to bag</button><p class="concept-note">${concept?'Generated bottle concept. Final bottle design and fragrance information are subject to confirmation.':'Demo price and category. Final product information is subject to confirmation.'}</p></div></div>`;
+
+function renderReviewsSection(p){
+ const reviews=readReviews().filter(r=>r.productId===p.id).slice().reverse();
+ const avg=reviews.length?(reviews.reduce((sum,r)=>sum+Number(r.rating||5),0)/reviews.length).toFixed(1):null;
+ const stars=n=>'★'.repeat(Math.max(1,Math.min(5,Number(n)||5)))+'☆'.repeat(5-Math.max(1,Math.min(5,Number(n)||5)));
+ return `<section class="product-reviews-section" aria-labelledby="reviews-heading">
+  <div>
+   <h2 id="reviews-heading">Customer Reviews</h2>
+   <p class="reviews-summary">${reviews.length?`${avg} / 5 average across ${reviews.length} saved ${reviews.length===1?'review':'reviews'}`:'No reviews yet for '+esc(p.name)+'. Share your impressions below.'}</p>
+   <div class="reviews-list">${reviews.length?reviews.map(r=>`<article class="review-card"><div class="review-card-top"><strong>${esc(r.author)}</strong><span class="review-stars" aria-label="${r.rating} out of 5 stars">${stars(r.rating)}</span></div><p>${esc(r.comment)}</p><small>${new Date(r.createdAt).toLocaleDateString('en-IN')}</small></article>`).join(''):'<p class="commerce-hint">Customer reviews submitted here are saved for new visitors and your future database sync.</p>'}</div>
+  </div>
+  <div class="review-form-box">
+   <h3>Write a review</h3>
+   <form id="product-review-form" data-review-product="${p.id}">
+    <label class="commerce-field">Your name<input name="author" maxlength="80" placeholder="Enter your name" required></label>
+    <label class="commerce-field">Rating<select name="rating"><option value="5">5 ★ — Exceptional</option><option value="4">4 ★ — Loved it</option><option value="3">3 ★ — Good</option><option value="2">2 ★ — Fair</option><option value="1">1 ★ — Poor</option></select></label>
+    <label class="commerce-field">Your review<textarea name="comment" maxlength="600" placeholder="Share how ${esc(p.name)} wears on skin, longevity, or packaging..." required></textarea></label>
+    <button type="submit" class="commerce-primary">Save review</button>
+   </form>
+  </div>
+ </section>`;
+}
+
+function renderProductPage(slugOrId){
+ const host=document.getElementById('product-page-root');if(!host)return false;
+ const p=perfumes.find(item=>item.slug===slugOrId||item.id===Number(slugOrId))||perfumes[0];
+ const others=perfumes.filter(item=>item.id!==p.id);
+ const bottleSrc=asset(p.image),boxSrc=asset(p.boxImage);
+ const homeHref=window.ulkaRouter?window.ulkaRouter.href('/'):'/';
+ const colHref=window.ulkaRouter?window.ulkaRouter.href('/collections'):'/collections';
+ host.innerHTML=`
+  <nav class="product-breadcrumb" aria-label="Breadcrumb"><a href="${homeHref}">Home</a><span aria-hidden="true">/</span><a href="${colHref}">Collections</a><span aria-hidden="true">/</span><span>${esc(p.name)}</span></nav>
+  <div class="product-page-hero" data-product-id="${p.id}">
+   <div class="product-gallery">
+    <div class="product-gallery-stage"><img id="product-main-image" src="${bottleSrc}" alt="${esc(p.imageAlt)}"></div>
+    <div class="product-gallery-thumbs" role="group" aria-label="Product photos">
+     <button type="button" class="product-gallery-thumb" data-gallery-src="${bottleSrc}" data-gallery-alt="${esc(p.imageAlt)}" aria-pressed="true"><img src="${bottleSrc}" alt=""><span>50 ml Bottle</span></button>
+     <button type="button" class="product-gallery-thumb" data-gallery-src="${boxSrc}" data-gallery-alt="${esc(p.boxImageAlt)}" aria-pressed="false"><img src="${boxSrc}" alt=""><span>Box Packing</span></button>
+    </div>
+   </div>
+   <div class="product-page-copy">
+    <p class="product-page-kicker">${esc(p.category)} · ${esc(p.concentration)} · 50 ml</p>
+    <h1>${esc(p.name)}</h1>
+    <div class="product-page-price">${priceMarkup(p)} <span class="product-save-tag">Save ₹${(p.originalPrice||1899)-p.price}</span></div>
+    <p class="product-page-desc">${esc(p.detailedDescription||p.description)}</p>
+    <dl class="product-page-specs">
+     <div><dt>Volume</dt><dd>${esc(p.volumeLabel)}</dd></div>
+     <div><dt>Category</dt><dd>Unisex</dd></div>
+     <div><dt>Notes</dt><dd>${esc(p.notes)}</dd></div>
+     <div><dt>Dispatch</dt><dd>Ekart &amp; Shiprocket</dd></div>
+    </dl>
+    <select hidden aria-hidden="true" data-size="${p.id}"><option value="50" selected>50 ml</option></select>
+    <div class="product-page-qty-row">
+     <label class="product-page-qty-label" for="detail-quantity">Quantity</label>
+     <div class="product-quantity">
+      <button type="button" data-product-qty="-1" aria-label="Decrease product quantity">−</button>
+      <input id="detail-quantity" type="number" value="1" min="1" max="99" step="1" inputmode="numeric" aria-label="Product quantity">
+      <button type="button" data-product-qty="1" aria-label="Increase product quantity">+</button>
+     </div>
+    </div>
+    <div class="product-page-actions">
+     <button type="button" class="add" data-add="${p.id}">Add to bag</button>
+     <button type="button" class="buy-now" data-buy-now="${p.id}">Buy now</button>
+    </div>
+   </div>
+  </div>
+  ${renderReviewsSection(p)}
+  <section class="remaining-products-section" aria-labelledby="remaining-heading">
+   <h2 id="remaining-heading">Explore the other two fragrances</h2>
+   <p>Every ULKA unisex launch edition is crafted in 50 ml Extrait de Parfum at ₹1,499.</p>
+   <div class="remaining-products-grid">${others.map((o,i)=>productCard(o,i)).join('')}</div>
+  </section>`;
+ updateAddButtons();
+ return true;
+}
+
+function openProduct(id,options={}){
+ const p=perfumes.find(item=>item.id===id);if(!p)return;
+ if(!options.modalOnly&&window.ulkaRouter){
+  window.ulkaRouter.navigate('/product/'+p.slug);
+  return;
+ }
+ const dialog=$('#product-dialog');if(!dialog)return;
+ const bottleSrc=asset(p.image),boxSrc=asset(p.boxImage);
+ const size='50';
+ $('#product-detail-content').innerHTML=`<div class="product-detail-grid" data-product-id="${p.id}">
+  <div class="product-detail-photo">
+   <img id="dialog-main-image" src="${bottleSrc}" alt="${esc(p.imageAlt)}">
+   <div class="detail-thumbs"><button type="button" data-dialog-photo="${bottleSrc}" aria-pressed="true">Bottle</button><button type="button" data-dialog-photo="${boxSrc}" aria-pressed="false">Box packing</button></div>
+  </div>
+  <div class="product-detail-copy">
+   <h2 id="product-dialog-title">${esc(p.name)}</h2>
+   <p class="detail-price">${priceMarkup(p)}</p>
+   <p class="detail-spec">${esc(p.volumeLabel)} · ${esc(p.concentration)}</p>
+   <p>${esc(p.detailedDescription||p.description)}</p>
+   <select hidden aria-hidden="true" data-size="${p.id}"><option value="${size}" selected>50 ml</option></select>
+   <label class="quantity-label" for="detail-quantity">Quantity</label>
+   <div class="product-quantity"><button type="button" data-product-qty="-1" aria-label="Decrease product quantity">−</button><input id="detail-quantity" type="number" value="1" min="1" max="99" step="1" inputmode="numeric" aria-label="Product quantity"><button type="button" data-product-qty="1" aria-label="Increase product quantity">+</button></div>
+   <div class="product-card-actions"><button type="button" class="add" data-add="${p.id}">Add to bag</button><button type="button" class="buy-now" data-buy-now="${p.id}">Buy now</button></div>
+  </div>
+ </div>`;
  updateAddButtons();if(!dialog.open)dialog.showModal();
 }
+
 document.addEventListener('click',event=>{
+ const thumb=event.target.closest('.product-gallery-thumb');
+ if(thumb){
+  const mainImg=document.getElementById('product-main-image');
+  if(mainImg){mainImg.src=thumb.dataset.gallerySrc;mainImg.alt=thumb.dataset.galleryAlt||''}
+  thumb.parentElement.querySelectorAll('.product-gallery-thumb').forEach(b=>b.setAttribute('aria-pressed',String(b===thumb)));
+  return;
+ }
+ const dThumb=event.target.closest('[data-dialog-photo]');
+ if(dThumb){
+  const img=document.getElementById('dialog-main-image');if(img)img.src=dThumb.dataset.dialogPhoto;
+  dThumb.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===dThumb)));
+  return;
+ }
+ const buyBtn=event.target.closest('[data-buy-now]');
+ if(buyBtn){
+  const p=perfumes.find(item=>item.id===Number(buyBtn.dataset.buyNow));if(!p)return;
+  const qtyInput=buyBtn.closest('[data-product-id]')?.querySelector('#detail-quantity');
+  const qty=qtyInput?Math.max(1,Math.min(99,Number(qtyInput.value)||1)):1;
+  window.ulkaStartBuyNow?.({id:p.id,slug:p.slug,name:p.name,size:'50',qty,price:p.price,originalPrice:p.originalPrice,image:p.image,boxImage:p.boxImage});
+  return;
+ }
  const trigger=event.target.closest('[data-product-open]');
  if(trigger){openProduct(Number(trigger.dataset.productOpen));return}
  const card=event.target.closest('.product');
  if(card&&!event.target.closest('button,a,input,select,option,textarea,label'))openProduct(Number(card.dataset.productId));
 });
+
+document.addEventListener('submit',event=>{
+ const form=event.target.closest('#product-review-form');
+ if(!form)return;
+ event.preventDefault();
+ if(!form.reportValidity())return;
+ const productId=Number(form.dataset.reviewProduct);
+ const p=perfumes.find(item=>item.id===productId);if(!p)return;
+ const data=Object.fromEntries(new FormData(form));
+ const author=String(data.author||'').trim(),comment=String(data.comment||'').trim(),rating=Number(data.rating||5);
+ if(!author||!comment)return;
+ const reviews=readReviews();
+ reviews.push({id:'REV-'+Date.now(),productId,productName:p.name,author,rating,comment,createdAt:new Date().toISOString()});
+ saveReviews(reviews);
+ renderProductPage(p.slug);
+ toast('Thank you. Your review for '+p.name+' has been saved.');
+});
+
 window.ulkaOpenProduct=openProduct;
+window.ulkaRenderProductPage=renderProductPage;
 function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2400)}
+window.ulkaToast=toast;
+
 function updateAddButtons(){
  document.querySelectorAll('button[data-add]').forEach(button=>{
-  const p=perfumes.find(item=>item.id===Number(button.dataset.add));
-  const size=button.closest?.('[data-product-id]')?.querySelector(`[data-size="${p.id}"]`)?.value||document.querySelector(`[data-size="${p.id}"]`).value;
+  const p=perfumes.find(item=>item.id===Number(button.dataset.add));if(!p)return;
+  const size='50';
   const added=cart.some(item=>item.id===p.id&&item.size===size);
-  const price=button.closest?.('[data-product-id]')?.querySelector('.detail-price');if(price)price.textContent=money(productPrice(p,size));
   button.textContent=added?'Added to bag':'Add to bag';button.dataset.added=String(added);
   button.setAttribute('aria-label',added?p.name+' added to bag. Add another':'Add '+p.name+' to bag');
  });
 }
-document.addEventListener('change',event=>{const input=event.target.closest('[data-size]');if(input){selectedSizes.set(Number(input.dataset.size),input.value);document.querySelectorAll(`[data-size="${input.dataset.size}"]`).forEach(other=>other.value=input.value);updateAddButtons()}});
-function updateBag(){updateAddButtons();const count=cart.reduce((s,p)=>s+p.qty,0);$('#bag-count').textContent=count;$('#bag').setAttribute('aria-label',`Open shopping bag, ${count} items`);$('#bag-items').innerHTML=cart.length?cart.map((i,n)=>`<div class="bag-row"><div><strong>${i.name}</strong><small>${i.size} ml · ${money(i.price)}</small></div><div class="qty"><button data-qty="${n}" data-delta="-1" aria-label="Remove one ${i.name}">−</button><span>${i.qty}</span><button data-qty="${n}" data-delta="1" aria-label="Add one ${i.name}">+</button></div></div>`).join(''):'<p class="dialog-note">Your bag is waiting for your first fragrance.</p>';$('#subtotal').textContent=money(cart.reduce((s,p)=>s+p.price*p.qty,0));document.dispatchEvent?.(new CustomEvent('ulka:bag'))}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){const p=perfumes.find(p=>p.id===+a.dataset.add),size=a.closest?.('[data-product-id]')?.querySelector(`[data-size="${p.id}"]`)?.value||document.querySelector(`[data-size="${p.id}"]`).value,existing=cart.find(i=>i.id===p.id&&i.size===size);selectedSizes.set(p.id,size);const quantityInput=a.closest?.('[data-product-id]')?.querySelector('#detail-quantity');if(quantityInput&&!quantityInput.reportValidity())return;const quantity=quantityInput?Number(quantityInput.value):1;if(existing&&existing.qty+quantity>99){toast('You can add up to 99 of this size.');return}if(existing)existing.qty+=quantity;else cart.push({...p,size,qty:quantity,price:productPrice(p,size)});updateBag();toast(p.name+' added to your bag')}const l=e.target.closest('[data-like]');if(l){const id=+l.dataset.like;liked.has(id)?liked.delete(id):liked.add(id);l.textContent=liked.has(id)?'♥':'♡';l.setAttribute('aria-pressed',liked.has(id))}const q=e.target.closest('[data-qty]');if(q){cart[+q.dataset.qty].qty=Math.min(99,cart[+q.dataset.qty].qty+Number(q.dataset.delta));cart=cart.filter(i=>i.qty>0);updateBag()}if(e.target.closest('[data-close]'))e.target.closest('dialog').close()});
-$('#bag').onclick=()=>{updateBag();$('#bag-dialog').showModal()};$('#account').onclick=()=>$('#account-dialog').showModal();$('#menu').onclick=()=>{const open=$('nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',open)};document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));updateBag();
+function updateBag(){
+ updateAddButtons();
+ const count=cart.reduce((s,p)=>s+p.qty,0);
+ $('#bag-count').textContent=count;
+ $('#bag').setAttribute('aria-label',`Open shopping bag, ${count} items`);
+ $('#bag-items').innerHTML=cart.length?cart.map((i,n)=>`<div class="bag-row"><div><strong>${esc(i.name)}</strong><small>${i.size} ml · ${money(i.price)} <s class="price-original">${money(i.originalPrice||1899)}</s></small></div><div class="qty"><button data-qty="${n}" data-delta="-1" aria-label="Remove one ${esc(i.name)}">−</button><span>${i.qty}</span><button data-qty="${n}" data-delta="1" aria-label="Add one ${esc(i.name)}">+</button></div></div>`).join(''):'<p class="dialog-note">Your bag is waiting for your first fragrance.</p>';
+ $('#subtotal').textContent=money(cart.reduce((s,p)=>s+p.price*p.qty,0));
+ document.dispatchEvent?.(new CustomEvent('ulka:bag'));
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]');
+ if(a){
+  const p=perfumes.find(p=>p.id===+a.dataset.add);if(!p)return;
+  const size='50',existing=cart.find(i=>i.id===p.id&&i.size===size);
+  selectedSizes.set(p.id,size);
+  const quantityInput=a.closest?.('[data-product-id]')?.querySelector('#detail-quantity');
+  if(quantityInput&&!quantityInput.reportValidity())return;
+  const quantity=quantityInput?Number(quantityInput.value):1;
+  if(existing&&existing.qty+quantity>99){toast('You can add up to 99 of this edition.');return}
+  if(existing)existing.qty+=quantity;
+  else cart.push({...p,size,qty:quantity,price:productPrice(p)});
+  updateBag();toast(p.name+' added to your bag');
+ }
+ const l=e.target.closest('[data-like]');
+ if(l){const id=+l.dataset.like;liked.has(id)?liked.delete(id):liked.add(id);l.textContent=liked.has(id)?'♥':'♡';l.setAttribute('aria-pressed',liked.has(id))}
+ const q=e.target.closest('[data-qty]');
+ if(q){cart[+q.dataset.qty].qty=Math.min(99,cart[+q.dataset.qty].qty+Number(q.dataset.delta));cart=cart.filter(i=>i.qty>0);updateBag()}
+ if(e.target.closest('[data-close]'))e.target.closest('dialog').close();
+});
+$('#bag').onclick=()=>{updateBag();$('#bag-dialog').showModal()};
+$('#account').onclick=()=>$('#account-dialog').showModal();
+$('#menu').onclick=()=>{const open=$('nav')?.classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(Boolean(open)))};
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
+updateBag();
 
 window.ulkaBag={
- getItems:()=>cart.map(p=>({id:p.id,name:p.name,size:p.size,qty:p.qty,price:p.price,image:p.displayImage||p.image})),
- restore(items){cart=[];for(const item of Array.isArray(items)?items:[]){const p=perfumes.find(p=>p.id===item?.id),size=String(item?.size);if(!p||!(p.sizes||[50,100]).includes(Number(size))||!Number.isInteger(item.qty)||item.qty<1||item.qty>99||cart.some(i=>i.id===p.id&&i.size===size))continue;cart.push({...p,size,qty:item.qty,price:productPrice(p,size)})}updateBag()},
+ getItems:()=>cart.map(p=>({id:p.id,slug:p.slug,name:p.name,size:p.size,qty:p.qty,price:p.price,originalPrice:p.originalPrice||1899,image:p.image,boxImage:p.boxImage})),
+ restore(items){
+  cart=[];
+  for(const item of Array.isArray(items)?items:[]){
+   const p=perfumes.find(p=>p.id===item?.id),size=String(item?.size||'50');
+   if(!p||!(p.sizes||[50]).includes(Number(size))||!Number.isInteger(item.qty)||item.qty<1||item.qty>99||cart.some(i=>i.id===p.id&&i.size===size))continue;
+   cart.push({...p,size,qty:item.qty,price:productPrice(p)});
+  }
+  updateBag();
+ },
  clear(){cart=[];updateBag()}
 };
-document.addEventListener('click',event=>{const button=event.target.closest('[data-product-qty]');if(!button)return;const input=document.getElementById('detail-quantity');input.value=String(Math.max(1,Math.min(99,(Number(input.value)||1)+Number(button.dataset.productQty))))});
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-product-qty]');
+ if(!button)return;
+ const input=document.getElementById('detail-quantity');if(!input)return;
+ input.value=String(Math.max(1,Math.min(99,(Number(input.value)||1)+Number(button.dataset.productQty))));
+});
